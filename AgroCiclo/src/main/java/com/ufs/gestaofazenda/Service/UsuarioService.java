@@ -115,7 +115,8 @@ public class UsuarioService {
                                                 erro(
                                                         "Funcionario inexistente ou de outra"
                                                             + " fazenda.")));
-        entidade.setLogin(request.getLogin().trim());
+        if (!entidade.getFuncionario().isAtivo()) throw erro("Funcionário inativo.");
+        entidade.setLogin(request.getLogin().trim().toLowerCase(java.util.Locale.ROOT));
         entidade.setEmail(request.getEmail());
         entidade.setPerfil(request.getPerfil());
         if (usuarioRepository.existsByFuncionarioFuncionarioId(

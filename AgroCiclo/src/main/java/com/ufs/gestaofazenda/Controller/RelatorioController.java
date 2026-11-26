@@ -25,9 +25,10 @@ public class RelatorioController {
             @RequestParam(required = false) Long codSafra,
             @RequestParam(required = false) Long codLote,
             @RequestParam(required = false) Long codAnimal,
+            @RequestParam(required = false) Long codTalhao,
             @RequestParam(defaultValue = "json") String formato) {
         var relatorio =
-                relatorioService.gerar(tipo, dtaInicio, dtaFim, codSafra, codLote, codAnimal);
+                relatorioService.gerar(tipo, dtaInicio, dtaFim, codSafra, codLote, codAnimal, codTalhao);
         return switch (formato) {
             case "json" -> ResponseEntity.ok(relatorio);
             case "csv" ->

@@ -19,7 +19,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -52,7 +52,7 @@
             <div class="userAvatar">L</div>
             <div class="userInfo">
                 <strong>Proprietário</strong>
-                <span>Fazenda Talismã</span>
+                <span>Carregando propriedade…</span>
             </div>
         </div>
     </aside>
@@ -63,7 +63,7 @@
                 AgroCiclo / Financeiro / <strong>Registar liquidação</strong>
             </div>
             <div class="topActions">
-                <select class="selectFazenda"><option>Fazenda Talismã</option></select>
+                <select class="selectFazenda"><option>Carregando propriedade…</option></select>
                 <button class="btnIcon"><i data-lucide="bell"></i></button>
                 <button class="btnIcon"><i data-lucide="user"></i></button>
             </div>
@@ -79,48 +79,12 @@
                 <button class="btnSecundario" onclick="window.location.href='financeiro.html'">Voltar ao painel</button>
             </div>
 
-            <section class="cardSecao">
-                <div class="cardSecaoHeader">
-                    <h3>Dados da Liquidação</h3>
-                </div>
-
-                <form class="formCadastroPropriedade" onsubmit="event.preventDefault(); alert('Esta tela ainda não está conectada à API. Nenhum dado foi salvo.');">
-                    <div class="linhaForm">
-                        <label>Selecionar Título Pendente
-                            <select class="selectForm" required>
-                                <option value="">Selecione o título em aberto...</option>
-                                <option value="tit1">Pagar: Cooperativa Agrícola Sul - R$ 15.400,00 (Venc: 05/11/2026)</option>
-                                <option value="tit2">Receber: Cerealista Grão de Ouro - R$ 45.000,00 (Venc: 10/11/2026)</option>
-                            </select>
-                        </label>
-                        <label>Data da Liquidação / Baixa
-                            <input type="date" class="selectForm" required>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Valor Efetivamente Pago / Recebido (R$)
-                            <input type="text" placeholder="Ex.: 15.400,00" required>
-                        </label>
-                        <label>Ajustes (Juros / Descontos R$)
-                            <input type="text" placeholder="Ex.: 0,00 ou -50,00 (Desconto)">
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label style="flex: 1;">Observações de Quitação
-                            <input type="text" placeholder="Ex.: Quitado via transferência bancária com desconto à vista">
-                        </label>
-                    </div>
-
-                    <div class="botoesAcao">
-                        <button type="button" class="btnCancelar" onclick="window.location.href='../principal.html'">Cancelar</button>
-                        <button type="submit" class="botaoC" style="margin:0; width: auto; padding: 10px 24px;">Confirmar liquidação</button>
-                    </div>
-                </form>
-            </section>
+            <section class="cardSecao"><div class="cardSecaoHeader"><h3>Liquidação integral ou parcial</h3></div><form class="formCadastroPropriedade" data-operacao="/api/liquidacoes" data-method="POST" ><div class="linhaForm"><label>Lançamento financeiro<select class="selectForm" name="codLancamento" data-ref="/api/lancamentos" data-id="lancamentoId" data-label="descricao" required><option value="">Selecione...</option></select></label><label>Data da operação<input type="date" name="dtaOperacao" data-past="true" required></label></div><div class="linhaForm"><label>Valor (R$)<input type="number" name="valor" step="any" min="0" required></label><label>Comprovante<input type="text" name="comprovante" required></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/liquidacoes" aria-live="polite"></div></div></section>
         </main>
     </div>
     <script>lucide.createIcons();</script>
+<script src="../js/agrociclo-api.js"></script>
+
+<script src="../js/fluxos-api.js"></script>
 </body>
 </html>

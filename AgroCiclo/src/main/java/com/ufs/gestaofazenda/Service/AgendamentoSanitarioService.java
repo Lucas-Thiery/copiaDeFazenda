@@ -31,6 +31,16 @@ public class AgendamentoSanitarioService {
     private final RebanhoService rebanhoService;
 
     @Transactional(readOnly = true)
+    @PreAuthorize("hasAnyRole('PROPRIETARIO','GERENTE_CAMPO','OPERADOR')")
+    public List<Map<String, Object>> opcoes(int pagina, int tamanho) {
+        if (pagina < 0 || tamanho < 1 || tamanho > 500) throw erro("Paginação inválida.");
+        return agendamentoSanitarioRepository.findAllByFazendaFazendaId(contexto.codFazenda(),
+                PageRequest.of(pagina, tamanho, org.springframework.data.domain.Sort.by("agendamentoSanitarioId")))
+                .stream().map(e -> Map.<String,Object>of("agendamentoSanitarioId", e.getAgendamentoSanitarioId(),
+                        "dtaPrevista", e.getDtaPrevista())).toList();
+    }
+
+    @Transactional(readOnly = true)
     @PreAuthorize("hasAnyRole('PROPRIETARIO','GERENTE_CAMPO')")
     public List<AgendamentoSanitarioDTO.AgendamentoSanitarioResponse> listar(
             int pagina, int tamanho) {

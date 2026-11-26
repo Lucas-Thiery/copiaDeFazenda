@@ -21,7 +21,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -90,7 +90,7 @@
                 <h2>Filtros da consulta</h2>
                 <form id="consultarAlertas" method="post">
                     <div class="agroFields">
-                        <label>Data de referência<input type="date" name="referencia" required></label>
+                        <label>Início do período<input type="date" name="inicio" required></label><label>Fim do período (data de referência)<input type="date" name="fim" required></label>
                         <label>Categoria<select name="categoria">
                             <option value="">Todas</option>
                             <option value="SANITARIO">Sanidade</option>

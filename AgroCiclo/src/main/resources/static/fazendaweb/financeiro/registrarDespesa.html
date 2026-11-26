@@ -19,7 +19,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -52,7 +52,7 @@
             <div class="userAvatar">L</div>
             <div class="userInfo">
                 <strong>Proprietário</strong>
-                <span>Fazenda Talismã</span>
+                <span>Carregando propriedade…</span>
             </div>
         </div>
     </aside>
@@ -63,7 +63,7 @@
                 AgroCiclo / Financeiro / <strong>Registar despesa</strong>
             </div>
             <div class="topActions">
-                <select class="selectFazenda"><option>Fazenda Talismã</option></select>
+                <select class="selectFazenda"><option>Carregando propriedade…</option></select>
                 <button class="btnIcon"><i data-lucide="bell"></i></button>
                 <button class="btnIcon"><i data-lucide="user"></i></button>
             </div>
@@ -79,63 +79,12 @@
                 <button class="btnSecundario" onclick="window.location.href='financeiro.html'">Voltar ao painel</button>
             </div>
 
-            <section class="cardSecao">
-                <div class="cardSecaoHeader">
-                    <h3>Detalhes da Despesa</h3>
-                </div>
-
-                <form class="formCadastroPropriedade" onsubmit="event.preventDefault(); alert('Esta tela ainda não está conectada à API. Nenhum dado foi salvo.');">
-                    <div class="linhaForm">
-                        <label>Descrição da Despesa
-                            <input type="text" placeholder="Ex.: Compra de peças na oficina local" required>
-                        </label>
-                        <label>Fornecedor / Beneficiário
-                            <input type="text" placeholder="Ex.: Auto Peças São José" required>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Valor Pago (R$)
-                            <input type="text" placeholder="Ex.: 350,00" required>
-                        </label>
-                        <label>Data do Pagamento
-                            <input type="date" class="selectForm" required>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Centro de Custo / Setor
-                            <select class="selectForm" required>
-                                <option value="">Selecione o setor...</option>
-                                <option value="maquinario">Maquinário e Oficina</option>
-                                <option value="pecuaria">Pecuária</option>
-                                <option value="agricultura">Agricultura</option>
-                                <option value="geral">Despesas Gerais da Fazenda</option>
-                            </select>
-                        </label>
-                        <label>Forma de Pagamento
-                            <select class="selectForm" required>
-                                <option value="dinheiro">Dinheiro em Espécie</option>
-                                <option value="pix">PIX</option>
-                                <option value="cartao">Cartão da Fazenda</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label style="flex: 1;">Observações
-                            <input type="text" placeholder="Informe detalhes ou comprovativo de pagamento">
-                        </label>
-                    </div>
-
-                    <div class="botoesAcao">
-                        <button type="button" class="btnCancelar" onclick="window.location.href='../principal.html'">Cancelar</button>
-                        <button type="submit" class="botaoC" style="margin:0; width: auto; padding: 10px 24px;">Salvar despesa</button>
-                    </div>
-                </form>
-            </section>
+            <section class="cardSecao"><div class="cardSecaoHeader"><h3>Dados da despesa</h3></div><form class="formCadastroPropriedade" data-operacao="/api/lancamentos" data-method="POST" ><div class="linhaForm"><label>Data da operação<input type="date" name="dtaOperacao" data-past="true" required></label><label>Descrição<input type="text" name="descricao" required></label></div><div class="linhaForm"><label>Categoria<input type="text" name="categoria" required></label><label>Referência única do documento/operação<input type="text" name="referencia" required></label></div><div class="linhaForm"><label>Emitente / contraparte<input type="text" name="emitente" required></label><label>Valor (R$)<input type="number" name="valor" step="any" min="0" required></label></div><div class="linhaForm"><label>Safra<select class="selectForm" name="codSafra" data-ref="/api/safras/opcoes" data-id="safraId" data-label="identificacao"><option value="">Selecione...</option></select></label><label>Lote de animais<select class="selectForm" name="codLote" data-ref="/api/lotes" data-id="loteId" data-label="identificacao"><option value="">Selecione...</option></select></label></div><div class="linhaForm"><label>Tarefa<select class="selectForm" name="codTarefa" data-ref="/api/tarefas" data-id="tarefaId" data-label="atividade"><option value="">Selecione...</option></select></label></div><input type="hidden" name="tipo" value="DESPESA"><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/lancamentos" aria-live="polite"></div></div></section>
         </main>
     </div>
     <script>lucide.createIcons();</script>
+<script src="../js/agrociclo-api.js"></script>
+
+<script src="../js/fluxos-api.js"></script>
 </body>
 </html>

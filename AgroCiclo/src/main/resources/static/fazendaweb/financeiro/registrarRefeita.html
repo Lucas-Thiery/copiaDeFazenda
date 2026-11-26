@@ -19,7 +19,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -52,7 +52,7 @@
             <div class="userAvatar">L</div>
             <div class="userInfo">
                 <strong>Proprietário</strong>
-                <span>Fazenda Talismã</span>
+                <span>Carregando propriedade…</span>
             </div>
         </div>
     </aside>
@@ -63,7 +63,7 @@
                 AgroCiclo / Financeiro / <strong>Registar receita</strong>
             </div>
             <div class="topActions">
-                <select class="selectFazenda"><option>Fazenda Talismã</option></select>
+                <select class="selectFazenda"><option>Carregando propriedade…</option></select>
                 <button class="btnIcon"><i data-lucide="bell"></i></button>
                 <button class="btnIcon"><i data-lucide="user"></i></button>
             </div>
@@ -79,70 +79,15 @@
                 <button class="btnSecundario" onclick="window.location.href='financeiro.html'">Voltar ao painel</button>
             </div>
 
-            <section class="cardSecao">
-                <div class="cardSecaoHeader">
-                    <h3>Detalhes da Receita</h3>
-                </div>
-
-                <form class="formCadastroPropriedade" onsubmit="event.preventDefault(); alert('Esta tela ainda não está conectada à API. Nenhum dado foi salvo.');">
-                    <div class="linhaForm">
-                        <label>Descrição da Receita
-                            <input type="text" placeholder="Ex.: Venda de Soja - Safra 2025/2026" required>
-                        </label>
-                        <label>Cliente / Comprador
-                            <select class="selectForm" required>
-                                <option value="">Selecione o comprador...</option>
-                                <option value="emp1">Cerealista Grão de Ouro</option>
-                                <option value="emp2">Frigorífico Boi Bom</option>
-                                <option value="emp3">Cooperativa Agrícola Sul</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Valor Total (R$)
-                            <input type="text" placeholder="Ex.: 145.000,00" required>
-                        </label>
-                        <label>Data de Recebimento
-                            <input type="date" class="selectForm" required>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Categoria da Receita
-                            <select class="selectForm" required>
-                                <option value="">Selecione a categoria...</option>
-                                <option value="graos">Comercialização de Grãos (Agricultura)</option>
-                                <option value="pecuaria">Venda de Animais / Pecuária</option>
-                                <option value="servicos">Prestação de Serviços Agrícolas</option>
-                                <option value="outros">Outras Receitas</option>
-                            </select>
-                        </label>
-                        <label>Conta Bancária / Destino
-                            <select class="selectForm" required>
-                                <option value="banco1">Banco do Brasil - Conta Corrente</option>
-                                <option value="banco2">Sicredi - Conta Capital</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label style="flex: 1;">Observações / Nota Fiscal
-                            <input type="text" placeholder="Informe o número da Nota Fiscal ou detalhes da venda">
-                        </label>
-                    </div>
-
-                    <div class="botoesAcao">
-                        <button type="button" class="btnCancelar" onclick="window.location.href='../principal.html'">Cancelar</button>
-                        <button type="submit" class="botaoC" style="margin:0; width: auto; padding: 10px 24px;">Salvar receita</button>
-                    </div>
-                </form>
-            </section>
+            <section class="cardSecao"><div class="cardSecaoHeader"><h3>Dados da receita</h3></div><form class="formCadastroPropriedade" data-operacao="/api/lancamentos" data-method="POST" data-venda="true"><div class="linhaForm"><label>Data da operação<input type="date" name="dtaOperacao" data-past="true" required></label><label>Descrição<input type="text" name="descricao" required></label></div><div class="linhaForm"><label>Categoria<input type="text" name="categoria" required></label><label>Referência única do documento/operação<input type="text" name="referencia" required></label></div><div class="linhaForm"><label>Emitente / contraparte<input type="text" name="emitente" required></label><label>Valor (R$)<input type="number" name="valor" step="any" min="0" required></label></div><div class="linhaForm"><label>Safra<select class="selectForm" name="codSafra" data-ref="/api/safras/opcoes" data-id="safraId" data-label="identificacao"><option value="">Selecione...</option></select></label><label>Lote de animais<select class="selectForm" name="codLote" data-ref="/api/lotes" data-id="loteId" data-label="identificacao"><option value="">Selecione...</option></select></label></div><div class="linhaForm"><label>Tarefa<select class="selectForm" name="codTarefa" data-ref="/api/tarefas" data-id="tarefaId" data-label="atividade"><option value="">Selecione...</option></select></label></div><input type="hidden" name="tipo" value="RECEITA"><p>Para venda da produção, informe categoria VENDA e selecione exatamente uma origem produtiva. O sistema identifica o produto e apresenta a carência antes da confirmação. Não informe tarefa para uma venda.</p><div class="linhaForm"><label>Colheita de origem<select name="codProducaoColheita" class="selectForm" data-ref="/api/producoes-colheita" data-id="producaoColheitaId" data-label="dtaOperacao"><option value="">Não se aplica</option></select></label><label>Produção pecuária de origem<select name="codProducaoPecuaria" class="selectForm" data-ref="/api/producoes-pecuarias" data-id="producaoPecuariaId" data-label="produto"><option value="">Não se aplica</option></select></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/lancamentos" aria-live="polite"></div></div></section>
         </main>
     </div>
     <script>
         lucide.createIcons();
     </script>
 
+<script src="../js/agrociclo-api.js"></script>
+
+<script src="../js/fluxos-api.js"></script>
 </body>
 </html>

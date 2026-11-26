@@ -20,7 +20,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -54,7 +54,7 @@
             <div class="userAvatar">L</div>
             <div class="userInfo">
                 <strong>Proprietário</strong>
-                <span>Fazenda Talismã</span>
+                <span>Carregando propriedade…</span>
             </div>
         </div>
     </aside>
@@ -66,7 +66,7 @@
                 AgroCiclo / Agricultura / <strong>Planejar safra</strong>
             </div>
             <div class="topActions">
-                <select class="selectFazenda"><option>Fazenda Talismã</option></select>
+                <select class="selectFazenda"><option>Carregando propriedade…</option></select>
                 <button class="btnIcon"><i data-lucide="bell"></i></button>
                 <button class="btnIcon"><i data-lucide="user"></i></button>
             </div>
@@ -82,55 +82,12 @@
                 <button class="btnSecundario" onclick="window.location.href='agricultura.html'">Voltar ao painel</button>
             </div>
 
-            <section class="cardSecao">
-                <div class="cardSecaoHeader">
-                    <h3>Dados gerais e maneio previsto</h3>
-                </div>
-
-                <form class="formCadastroPropriedade" onsubmit="event.preventDefault(); alert('Esta tela ainda não está conectada à API. Nenhum dado foi salvo.');">
-                    <div class="linhaForm">
-                        <label>Talhão
-                            <select class="selectForm" required>
-                                <option value="">Selecione...</option>
-                                <option value="tal01">TAL-001 (Talhão Norte)</option>
-                                <option value="tal02">TAL-002 (Talhão Sul)</option>
-                            </select>
-                        </label>
-                        <label>Cultura
-                            <select class="selectForm" required>
-                                <option value="">Selecione...</option>
-                                <option value="soja">Soja</option>
-                                <option value="milho">Milho</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Área planejada (ha)
-                            <input type="text" placeholder="Ex.: 25,50" required>
-                        </label>
-                        <label>Data prevista de início
-                            <input type="date" class="selectForm" required>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Data prevista de término
-                            <input type="date" class="selectForm" required>
-                        </label>
-                        <label>Operações de maneio previstas
-                            <input type="text" placeholder="Informe operações de maneio previstas">
-                        </label>
-                    </div>
-
-                    <div class="botoesAcao">
-                        <button type="button" class="btnCancelar" onclick="window.location.href='agricultura.html'">Cancelar</button>
-                        <button type="submit" class="botaoC" style="margin:0; width: auto; padding: 10px 24px;">Salvar planeamento</button>
-                    </div>
-                </form>
-            </section>
+            <section class="cardSecao"><div class="cardSecaoHeader"><h3>Cadastro da safra</h3></div><form class="formCadastroPropriedade" data-operacao="/api/safras" data-method="POST" ><div class="linhaForm"><label>Talhão<select class="selectForm" name="codTalhao" data-ref="/api/talhoes" data-id="talhaoId" data-label="identificacao" required><option value="">Selecione...</option></select></label><label>Identificação<input type="text" name="identificacao" required></label></div><div class="linhaForm"><label>Cultura<input type="text" name="cultura" required></label><label>Variedade<input type="text" name="variedade"></label></div><div class="linhaForm"><label>Início<input type="date" name="dtaInicio" required></label><label>Fim previsto<input type="date" name="dtaFimPrevista"></label></div><div class="linhaForm"><label>Área plantada (ha)<input type="number" name="areaPlantadaHa" step="any" min="0" required></label><label>Observações<input type="text" name="observacoes"></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/safras" aria-live="polite"></div></div></section><section class="cardSecao"><div class="cardSecaoHeader"><h3>Planejamento de manejo</h3></div><form class="formCadastroPropriedade" data-operacao="/api/planos-manejo" data-method="POST" ><div class="linhaForm"><label>Safra<select class="selectForm" name="codSafra" data-ref="/api/safras/opcoes" data-id="safraId" data-label="identificacao" required><option value="">Selecione...</option></select></label><label>Operações planejadas<input type="text" name="operacoes" required></label></div><div class="linhaForm"><label>Início<input type="date" name="dtaInicio" required></label><label>Fim<input type="date" name="dtaFim" required></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/planos-manejo" aria-live="polite"></div></div></section><section class="cardSecao"><div class="cardSecaoHeader"><h3>Revisar planejamento</h3></div><form class="formCadastroPropriedade" data-operacao="/api/planos-manejo/atualizar/{planoId}" data-method="PUT" ><div class="linhaForm"><label>Plano a revisar<select class="selectForm" name="planoId" data-ref="/api/planos-manejo" data-id="planoManejoId" data-label="operacoes" required><option value="">Selecione...</option></select></label><label>Safra<select class="selectForm" name="codSafra" data-ref="/api/safras/opcoes" data-id="safraId" data-label="identificacao" required><option value="">Selecione...</option></select></label></div><div class="linhaForm"><label>Operações planejadas<input type="text" name="operacoes" required></label><label>Início<input type="date" name="dtaInicio" required></label></div><div class="linhaForm"><label>Fim<input type="date" name="dtaFim" required></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/versoes-planejamento" aria-live="polite"></div></div></section>
         </main>
     </div>
     <script>lucide.createIcons();</script>
+<script src="../js/agrociclo-api.js"></script>
+
+<script src="../js/fluxos-api.js"></script>
 </body>
 </html>

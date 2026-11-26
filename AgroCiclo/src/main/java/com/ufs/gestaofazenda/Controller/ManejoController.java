@@ -25,6 +25,12 @@ public class ManejoController {
         return ResponseEntity.ok(manejoService.listar(pagina, tamanho));
     }
 
+    @GetMapping("/opcoes")
+    public ResponseEntity<List<java.util.Map<String,Object>>> opcoes(
+            @RequestParam(defaultValue="0") int pagina, @RequestParam(defaultValue="100") int tamanho) {
+        return ResponseEntity.ok(manejoService.opcoes(pagina,tamanho));
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<ManejoDTO.ManejoResponse> buscarPorId(@PathVariable Long id) {
         return ResponseEntity.ok(manejoService.buscarPorId(id));

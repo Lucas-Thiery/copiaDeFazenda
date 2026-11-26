@@ -21,7 +21,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -56,7 +56,7 @@
             <div class="userAvatar">L</div>
             <div class="userInfo">
                 <strong>Proprietário</strong>
-                <span>Fazenda Talismã</span>
+                <span>Carregando propriedade…</span>
             </div>
         </div>
     </aside>
@@ -68,7 +68,7 @@
             </div>
             <div class="topActions">
                 <select class="selectFazenda">
-                    <option>Fazenda Talismã</option>
+                    <option>Carregando propriedade…</option>
                 </select>
                  <button class="btnIcon"><i data-lucide="bell"></i></button>
                 <button class="btnIcon"><i data-lucide="user"></i></button>
@@ -83,93 +83,20 @@
                     <p>Registo e auditoria de todas as entradas, saídas e transferências de insumos no armazém.</p>
                 </div>
                 <div style="display: flex; gap: 12px;">
-                    <button class="botaoC" style="margin:0; width: auto; padding: 10px 16px;" onclick="window.location.href='aplicar-estoque.html'">Registar saída</button>
+                    <button class="botaoC" style="margin:0; width: auto; padding: 10px 16px;" onclick="window.location.href='aplicacao.html'">Registar saída</button>
                     <button class="btnSecundario" onclick="window.location.href='estoqueCompras.html'">Voltar ao painel</button>
                 </div>
             </div>
 
-            <section class="cardSecao">
-                <div class="cardSecaoHeader">
-                    <h3>Filtrar movimentações</h3>
-                </div>
+            <section class="cardSecao"><div class="cardSecaoHeader"><h3>Entrada manual por partida</h3></div><form class="formCadastroPropriedade" data-operacao="/api/estoque/partidas" data-method="POST" ><div class="linhaForm"><label>Item de estoque<select class="selectForm" name="codItem" data-ref="/api/estoque/itens" data-id="itemEstoqueId" data-label="nome" required><option value="">Selecione...</option></select></label><label>Código da partida<input type="text" name="codigoLote"></label></div><div class="linhaForm"><label>Data da entrada<input type="date" name="dtaEntrada" data-past="true" required></label><label>Validade<input type="date" name="dtaValidade"></label></div><div class="linhaForm"><label>Quantidade inicial<input type="number" name="quantidadeInicial" step="any" min="0" required></label><label>Valor unitário da origem (R$)<input type="number" name="valorUnitarioOrigem" step="any" min="0" required></label></div><div class="linhaForm"><label>Referência da origem<input type="text" name="referenciaOrigem"></label><label>Unidade<input type="text" name="unidade" required></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/estoque/partidas" aria-live="polite"></div></div></section><section class="cardSecao"><div class="cardSecaoHeader"><h3>Saída ou descarte da partida</h3></div><form class="formCadastroPropriedade" data-operacao="/api/estoque/movimentacoes" data-method="POST" ><div class="linhaForm"><label>Partida de estoque<select class="selectForm" name="codPartida" data-ref="/api/estoque/partidas" data-id="partidaEstoqueId" data-label="codigoLote" required><option value="">Selecione...</option></select></label><label>Tipo<select class="selectForm" name="tipo" required><option value="">Selecione...</option><option value="USO">Uso</option><option value="DESCARTE">Descarte</option></select></label></div><div class="linhaForm"><label>Quantidade<input type="number" name="quantidade" step="any" min="0" required></label><label>Data da operação<input type="date" name="dtaOperacao" data-past="true" required></label></div><div class="linhaForm"><label>Motivo<input type="text" name="motivo" required></label><label>Safra<select class="selectForm" name="codSafra" data-ref="/api/safras/opcoes" data-id="safraId" data-label="identificacao"><option value="">Selecione...</option></select></label></div><div class="linhaForm"><label>Lote de animais<select class="selectForm" name="codLote" data-ref="/api/lotes" data-id="loteId" data-label="identificacao"><option value="">Selecione...</option></select></label><label>Tarefa<select class="selectForm" name="codTarefa" data-ref="/api/tarefas" data-id="tarefaId" data-label="atividade"><option value="">Selecione...</option></select></label></div><div class="linhaForm"><label>Referência da origem<input type="text" name="referenciaOrigem"></label><label>Responsável<select class="selectForm" name="codResponsavel" data-ref="/api/funcionarios/opcoes" data-id="funcionarioId" data-label="nome"><option value="">Selecione...</option></select></label></div><div class="linhaForm"><label>Unidade<input type="text" name="unidade" required></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/estoque/movimentacoes" aria-live="polite"></div></div></section>
+        
 
-                <form class="formCadastroPropriedade" onsubmit="event.preventDefault(); alert('Esta tela ainda não está conectada à API. Nenhum dado foi salvo.');">
-                    <div class="linhaForm">
-                        <label>Tipo de Movimento
-                            <select class="selectForm">
-                                <option value="">Todos os tipos</option>
-                                <option value="entrada">Entrada (Compra / Receção)</option>
-                                <option value="saida">Saída (Aplicação / Consumo)</option>
-                                <option value="ajuste">Ajuste de Inventário</option>
-                            </select>
-                        </label>
-                        <label>Item do Estoque
-                            <select class="selectForm">
-                                <option value="">Todos os itens</option>
-                                <option value="npk">NPK 04-14-08</option>
-                                <option value="aftosa">Vacina Aftosa</option>
-                                <option value="vermifugo">Vermífugo Injetável</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Data Inicial
-                            <input type="date" class="selectForm">
-                        </label>
-                        <label>Data Final
-                            <input type="date" class="selectForm">
-                        </label>
-                    </div>
-
-                    <div class="botoesAcao">
-                        <button type="submit" class="botaoC" style="margin:0; width: auto; padding: 10px 24px;">Filtrar histórico</button>
-                    </div>
-                </form>
-            </section>
-
-            <!-- TABELA DE HISTÓRICO DE MOVIMENTAÇÕES -->
-            <section class="cardSecao" style="margin-top: 24px;">
-                <div class="cardSecaoHeader">
-                    <h3>Registo de Transações</h3>
-                </div>
-
-                <div style="overflow-x: auto; margin-top: 16px;">
-                    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
-                        <thead>
-                            <tr style="border-bottom: 2px solid #e2e8f0; color: #475569;">
-                                <th style="padding: 12px;">Data</th>
-                                <th style="padding: 12px;">Tipo</th>
-                                <th style="padding: 12px;">Item</th>
-                                <th style="padding: 12px;">Quantidade</th>
-                                <th style="padding: 12px;">Origem / Destino</th>
-                                <th style="padding: 12px;">Responsável / Doc</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr style="border-bottom: 1px solid #f1f5f9;">
-                                <td style="padding: 12px;">28/04/2026</td>
-                                <td style="padding: 12px;"><span style="background: #dcfce7; color: #16a34a; padding: 4px 8px; border-radius: 4px; font-size: 12px;">Entrada</span></td>
-                                <td style="padding: 12px; font-weight: 500;">NPK 04-14-08</td>
-                                <td style="padding: 12px; color: #16a34a; font-weight: bold;">+100 sc</td>
-                                <td style="padding: 12px;">Cooperativa Agrícola Sul</td>
-                                <td style="padding: 12px;">NF 000.458</td>
-                            </tr>
-                            <tr style="border-bottom: 1px solid #f1f5f9;">
-                                <td style="padding: 12px;">25/04/2026</td>
-                                <td style="padding: 12px;"><span style="background: #fee2e2; color: #dc2626; padding: 4px 8px; border-radius: 4px; font-size: 12px;">Saída</span></td>
-                                <td style="padding: 12px; font-weight: 500;">Vacina Aftosa</td>
-                                <td style="padding: 12px; color: #dc2626; font-weight: bold;">-45 doses</td>
-                                <td style="padding: 12px;">LOTE-BOV-01 (Corte)</td>
-                                <td style="padding: 12px;">Dr. Carlos Vet</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </section>
-
+        </main>
+    </div>
     <script>
         lucide.createIcons();
     </script>
+<script src="../js/agrociclo-api.js"></script>
+<script src="../js/fluxos-api.js"></script>
 </body>
 </html>

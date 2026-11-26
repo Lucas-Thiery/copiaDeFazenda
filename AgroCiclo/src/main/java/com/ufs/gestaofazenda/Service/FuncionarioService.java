@@ -27,6 +27,16 @@ public class FuncionarioService {
     private final FuncionarioRepository funcionarioRepository;
 
     @Transactional(readOnly = true)
+    @PreAuthorize("hasAnyRole('PROPRIETARIO','GERENTE_CAMPO','OPERADOR')")
+    public List<Map<String, Object>> opcoes(int pagina, int tamanho) {
+        if (pagina < 0 || tamanho < 1 || tamanho > 500) throw erro("Paginação inválida.");
+        return funcionarioRepository.findAllByFazendaFazendaId(contexto.codFazenda(),
+                PageRequest.of(pagina, tamanho, org.springframework.data.domain.Sort.by("funcionarioId")))
+                .stream().map(e -> Map.<String,Object>of("funcionarioId", e.getFuncionarioId(),
+                        "nome", e.getNome(), "ativo", e.isAtivo())).toList();
+    }
+
+    @Transactional(readOnly = true)
     @PreAuthorize("hasAnyRole('PROPRIETARIO','GERENTE_CAMPO')")
     public List<FuncionarioDTO.FuncionarioResponse> listar(int pagina, int tamanho) {
         if (pagina < 0 || tamanho < 1 || tamanho > 500)
@@ -125,10 +135,11 @@ public class FuncionarioService {
         entidade.setNome(request.getNome().trim());
         entidade.setEquipe(request.getEquipe());
         entidade.setHorarioTrabalho(request.getHorarioTrabalho().trim());
-        entidade.setCustoHoraIndividual(request.getCustoHoraIndividual());
+        if (!contexto.proprietario() && request.getCustoHoraIndividual()!=null) throw erro("Somente o Proprietário pode definir custo-hora individual.");
+        if(contexto.proprietario()) entidade.setCustoHoraIndividual(request.getCustoHoraIndividual());
         entidade.setCustoHoraEfetivo(
-                request.getCustoHoraIndividual() != null
-                        ? request.getCustoHoraIndividual()
+                entidade.getCustoHoraIndividual() != null
+                        ? entidade.getCustoHoraIndividual()
                         : entidade.getCargo().getCustoHoraReferencia());
     }
 

@@ -20,7 +20,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -54,7 +54,7 @@
             <div class="userAvatar">L</div>
             <div class="userInfo">
                 <strong>Proprietário</strong>
-                <span>Fazenda Talismã</span>
+                <span>Carregando propriedade…</span>
             </div>
         </div>
     </aside>
@@ -66,7 +66,7 @@
                 AgroCiclo / Estoque e compras / <strong>Cadastrar fornecedor</strong>
             </div>
             <div class="topActions">
-                <select class="selectFazenda"><option>Fazenda Talismã</option></select>
+                <select class="selectFazenda"><option>Carregando propriedade…</option></select>
                 <button class="btnIcon"><i data-lucide="bell"></i></button>
                 <button class="btnIcon"><i data-lucide="user"></i></button>
             </div>
@@ -82,60 +82,12 @@
                 <button class="btnSecundario" onclick="window.location.href='estoqueCompras.html'">Voltar ao painel</button>
             </div>
 
-            <section class="cardSecao">
-                <div class="cardSecaoHeader">
-                    <h3>Dados do fornecedor</h3>
-                </div>
-
-                <form class="formCadastroPropriedade" onsubmit="event.preventDefault(); alert('Esta tela ainda não está conectada à API. Nenhum dado foi salvo.');">
-                    <div class="linhaForm">
-                        <label>Nome / Razão Social
-                            <input type="text" placeholder="Ex.: Cooperativa Agrícola Sul" required>
-                        </label>
-                        <label>CNPJ / CPF
-                            <input type="text" placeholder="Ex.: 00.000.000/0001-00" required>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Segmento Principal
-                            <select class="selectForm" required>
-                                <option value="">Selecione o segmento...</option>
-                                <option value="insumos">Insumos e Fertilizantes</option>
-                                <option value="sementes">Sementes e Mudas</option>
-                                <option value="veterinaria">Sanidade e Nutrição Animal</option>
-                                <option value="pecas">Peças e Maquinário</option>
-                                <option value="geral">Geral / Diversos</option>
-                            </select>
-                        </label>
-                        <label>Telefone / Contato
-                            <input type="text" placeholder="Ex.: (11) 99888-7766" required>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>E-mail Comercial
-                            <input type="email" placeholder="Ex.: contato@cooperativa.com">
-                        </label>
-                        <label>Cidade / Estado
-                            <input type="text" placeholder="Ex.: Uberaba - MG">
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label style="flex: 1;">Observações ou Condições de Pagamento
-                            <input type="text" placeholder="Ex.: Faturamento boleto 30/60 dias, frete CIF">
-                        </label>
-                    </div>
-
-                    <div class="botoesAcao">
-                        <button type="button" class="btnCancelar" onclick="window.location.href='estoqueCompras.html'">Cancelar</button>
-                        <button type="submit" class="botaoC" style="margin:0; width: auto; padding: 10px 24px;">Salvar fornecedor</button>
-                    </div>
-                </form>
-            </section>
+            <section class="cardSecao"><div class="cardSecaoHeader"><h3>Dados do fornecedor</h3></div><form class="formCadastroPropriedade" data-operacao="/api/fornecedores" data-method="POST" ><div class="linhaForm"><label>Identificação<input type="text" name="identificacao" required></label><label>Contato<input type="text" name="contato" required></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/fornecedores" aria-live="polite"></div></div></section>
         </main>
     </div>
     <script>lucide.createIcons();</script>
+<script src="../js/agrociclo-api.js"></script>
+
+<script src="../js/fluxos-api.js"></script>
 </body>
 </html>

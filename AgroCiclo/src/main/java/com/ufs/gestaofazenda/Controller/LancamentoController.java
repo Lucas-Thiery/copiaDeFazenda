@@ -25,6 +25,20 @@ public class LancamentoController {
         return ResponseEntity.ok(lancamentoService.listar(pagina, tamanho));
     }
 
+    @GetMapping("/dados-venda")
+    public ResponseEntity<LancamentoService.DadosVenda> dadosVenda(
+            @RequestParam(required=false) Long codProducaoColheita, @RequestParam(required=false) Long codProducaoPecuaria,
+            @RequestParam java.time.LocalDate dtaOperacao) {
+        return ResponseEntity.ok(lancamentoService.dadosVenda(codProducaoColheita,codProducaoPecuaria,dtaOperacao));
+    }
+
+    @GetMapping("/aviso-carencia")
+    public ResponseEntity<java.util.Map<String,String>> avisoCarencia(
+            @RequestParam(required=false) Long codSafra, @RequestParam(required=false) Long codLote,
+            @RequestParam java.time.LocalDate dtaOperacao) {
+        return ResponseEntity.ok(java.util.Map.of("aviso", lancamentoService.avisoCarencia(codSafra,codLote,dtaOperacao)));
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<LancamentoDTO.LancamentoResponse> buscarPorId(@PathVariable Long id) {
         return ResponseEntity.ok(lancamentoService.buscarPorId(id));

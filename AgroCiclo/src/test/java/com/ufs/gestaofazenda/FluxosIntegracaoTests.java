@@ -652,7 +652,7 @@ class FluxosIntegracaoTests {
                         "codFuncionario",
                         funcionario,
                         "login",
-                        "operador",
+                        "operador@exemplo.test",
                         "senha",
                         "Senha-Segura-123!",
                         "perfil",
@@ -685,7 +685,7 @@ class FluxosIntegracaoTests {
         enviar("tarefas/" + tarefa + "/concluir", conclusao);
         assertThat(tarefas.findById(tarefa).orElseThrow().getCustoMaoObra())
                 .isEqualByComparingTo("40");
-        mvc.perform(get("/api/tarefas/" + tarefa).with(user("operador").roles("OPERADOR")))
+        mvc.perform(get("/api/tarefas/" + tarefa).with(user("operador@exemplo.test").roles("OPERADOR")))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.custoMaoObra").isEmpty());
     }

@@ -21,7 +21,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -56,7 +56,7 @@
             <div class="userAvatar">L</div>
             <div class="userInfo">
                 <strong>Proprietário</strong>
-                <span>Fazenda Talismã</span>
+                <span>Carregando propriedade…</span>
             </div>
         </div>
     </aside>
@@ -68,7 +68,7 @@
                 AgroCiclo / Pecuária / <strong>Custo do lote</strong>
             </div>
             <div class="topActions">
-                <select class="selectFazenda"><option>Fazenda Talismã</option></select>
+                <select class="selectFazenda"><option>Carregando propriedade…</option></select>
                 <button class="btnIcon"><i data-lucide="bell"></i></button>
                 <button class="btnIcon"><i data-lucide="user"></i></button>
             </div>
@@ -84,55 +84,11 @@
                 <button class="btnSecundario" onclick="window.location.href='pecuaria.html'">Voltar ao painel</button>
             </div>
 
-            <section class="cardSecao">
-                <div class="cardSecaoHeader">
-                    <h3>Filtro de consulta</h3>
-                </div>
-
-                <form class="formCadastroPropriedade" onsubmit="event.preventDefault(); alert('Esta tela ainda não está conectada à API. Nenhum dado foi salvo.');">
-                    <div class="linhaForm">
-                        <label>Lote de Animais
-                            <select class="selectForm" required>
-                                <option value="">Selecione o lote...</option>
-                                <option value="lote1">LOTE-BOV-01 (Bovinos de Corte - 45 animais)</option>
-                                <option value="lote2">LOTE-BOV-02 (Bovinos de Leite - 20 animais)</option>
-                            </select>
-                        </label>
-                        <label>Período de Análise
-                            <select class="selectForm">
-                                <option value="total">Acumulado do Lote</option>
-                                <option value="mes">Últimos 30 dias</option>
-                                <option value="ano">Ano corrente</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="botoesAcao">
-                        <button type="submit" class="botaoC" style="margin:0; width: auto; padding: 10px 24px;">Calcular custos</button>
-                    </div>
-                </form>
-            </section>
-
-            <!-- RESUMO DE CUSTOS DA PECUÁRIA -->
-            <div class="cardsGrid" style="grid-template-columns: repeat(3, 1fr); margin-top: 24px;">
-                <div class="cardMetrica">
-                    <span>Nutrição & Suplementação</span>
-                    <h3 style="color: #004729; margin: 8px 0;">R$ 28.400,00</h3>
-                    <p class="cardSub">Ração, sal mineral e silagem consumidos.</p>
-                </div>
-                <div class="cardMetrica">
-                    <span>Sanidade & Vacinas</span>
-                    <h3 style="color: #004729; margin: 8px 0;">R$ 6.250,00</h3>
-                    <p class="cardSub">Medicamentos, vacinas e antiparasitários.</p>
-                </div>
-                <div class="cardMetrica">
-                    <span>Custo Médio por Cab.</span>
-                    <h3 style="color: #004729; margin: 8px 0;">R$ 770,00 / animal</h3>
-                    <p class="cardSub">Consolidado do período selecionado.</p>
-                </div>
-            </div>
+            <section class="cardSecao"><div class="cardSecaoHeader"><h3>Apurar custos</h3></div><form class="formCadastroPropriedade" data-operacao="/api/custos/LOTE/{codLote}" data-method="GET" ><div class="linhaForm"><label>Lote de animais<select class="selectForm" name="codLote" data-ref="/api/lotes" data-id="loteId" data-label="identificacao" required><option value="">Selecione...</option></select></label><label>Início<input type="date" name="dtaInicio" required></label></div><div class="linhaForm"><label>Fim<input type="date" name="dtaFim" required></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Consultar</button></div><div data-resultado aria-live="polite"></div></form></section>
         </main>
     </div>
     <script>lucide.createIcons();</script>
+<script src="../js/agrociclo-api.js"></script>
+<script src="../js/fluxos-api.js"></script>
 </body>
 </html>

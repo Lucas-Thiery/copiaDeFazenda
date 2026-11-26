@@ -25,6 +25,12 @@ public class CargoController {
         return ResponseEntity.ok(cargoService.listar(pagina, tamanho));
     }
 
+    @GetMapping("/opcoes")
+    public ResponseEntity<List<java.util.Map<String,Object>>> opcoes(
+            @RequestParam(defaultValue="0") int pagina, @RequestParam(defaultValue="100") int tamanho) {
+        return ResponseEntity.ok(cargoService.opcoes(pagina,tamanho));
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<CargoDTO.CargoResponse> buscarPorId(@PathVariable Long id) {
         return ResponseEntity.ok(cargoService.buscarPorId(id));

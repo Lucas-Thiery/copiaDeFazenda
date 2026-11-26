@@ -20,7 +20,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -54,7 +54,7 @@
             <div class="userAvatar">L</div>
             <div class="userInfo">
                 <strong>Proprietário</strong>
-                <span>Fazenda Talismã</span>
+                <span>Carregando propriedade…</span>
             </div>
         </div>
     </aside>
@@ -66,7 +66,7 @@
                 AgroCiclo / Pessoas e tarefas / <strong>Custo de tarefa</strong>
             </div>
             <div class="topActions">
-                <select class="selectFazenda"><option>Fazenda Talismã</option></select>
+                <select class="selectFazenda"><option>Carregando propriedade…</option></select>
                 <button class="btnIcon"><i data-lucide="bell"></i></button>
                 <button class="btnIcon"><i data-lucide="user"></i></button>
             </div>
@@ -82,61 +82,11 @@
                 <button class="btnSecundario" onclick="window.location.href='pessoaTarefa.html'">Voltar ao painel</button>
             </div>
 
-            <section class="cardSecao">
-                <div class="cardSecaoHeader">
-                    <h3>Detalhamento dos Custos</h3>
-                </div>
-
-                <form class="formCadastroPropriedade" onsubmit="event.preventDefault(); alert('Esta tela ainda não está conectada à API. Nenhum dado foi salvo.');">
-                    <div class="linhaForm">
-                        <label>Tarefa Executada
-                            <select class="selectForm" required>
-                                <option value="">Selecione a tarefa...</option>
-                                <option value="tar1">Manutenção de cercas (Pasto Sede) - António Santos</option>
-                                <option value="tar2">Aplicação NPK Talhão 01 - João da Silva</option>
-                            </select>
-                        </label>
-                        <label>Custo de Mão de Obra (R$)
-                            <input type="text" placeholder="Ex.: 180,00" required>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Custo de Combustível / Máquina (R$)
-                            <input type="text" placeholder="Ex.: 250,00">
-                        </label>
-                        <label>Custo de Insumos / Materiais (R$)
-                            <input type="text" placeholder="Ex.: 400,00">
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Custo Total Calculado (R$)
-                            <input type="text" placeholder="Ex.: 830,00" style="font-weight: bold; background-color: #f8fafc;" readonly>
-                        </label>
-                        <label>Centro de Custo / Destino
-                            <select class="selectForm" required>
-                                <option value="talhao1">Talhão 01 - Safra Soja</option>
-                                <option value="pecuaria">Pecuária de Corte</option>
-                                <option value="infra">Manutenção de Infraestrutura</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label style="flex: 1;">Observações Financeiras
-                            <input type="text" placeholder="Informe detalhes adicionais do rateio de custos">
-                        </label>
-                    </div>
-
-                    <div class="botoesAcao">
-                        <button type="button" class="btnCancelar" onclick="window.location.href='pessoas-tarefas.html'">Cancelar</button>
-                        <button type="submit" class="botaoC" style="margin:0; width: auto; padding: 10px 24px;">Salvar custo</button>
-                    </div>
-                </form>
-            </section>
+            <section class="cardSecao"><div class="cardSecaoHeader"><h3>Apurar custos</h3></div><form class="formCadastroPropriedade" data-operacao="/api/custos/TAREFA/{codTarefa}" data-method="GET" ><div class="linhaForm"><label>Tarefa<select class="selectForm" name="codTarefa" data-ref="/api/tarefas" data-id="tarefaId" data-label="atividade" required><option value="">Selecione...</option></select></label><label>Início<input type="date" name="dtaInicio" required></label></div><div class="linhaForm"><label>Fim<input type="date" name="dtaFim" required></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Consultar</button></div><div data-resultado aria-live="polite"></div></form></section>
         </main>
     </div>
     <script>lucide.createIcons();</script>
+<script src="../js/agrociclo-api.js"></script>
+<script src="../js/fluxos-api.js"></script>
 </body>
 </html>

@@ -30,6 +30,8 @@ public class LancamentoService {
     private final LoteRepository loteRepository;
     private final SafraRepository safraRepository;
     private final TarefaRepository tarefaRepository;
+    private final ProducaoColheitaRepository producaoColheitaRepository;
+    private final ProducaoPecuariaRepository producaoPecuariaRepository;
 
     @Transactional(readOnly = true)
     @PreAuthorize("hasRole('PROPRIETARIO')")
@@ -47,6 +49,34 @@ public class LancamentoService {
     @PreAuthorize("hasRole('PROPRIETARIO')")
     public LancamentoDTO.LancamentoResponse buscarPorId(Long id) {
         return converterParaResponse(buscarEntidadePorId(id));
+    }
+
+    @Transactional(readOnly = true)
+    @PreAuthorize("hasRole('PROPRIETARIO')")
+    public String avisoCarencia(Long codSafra, Long codLote, LocalDate dtaOperacao) {
+        if ((codSafra == null) == (codLote == null)) throw erro("Informe uma safra ou um lote de origem da venda.");
+        if (dtaOperacao.isAfter(LocalDate.now())) throw erro("Data de venda futura.");
+        Safra safra = codSafra == null ? null : safraRepository.findBySafraIdAndFazendaFazendaId(codSafra, contexto.codFazenda())
+                .orElseThrow(() -> erro("Safra inexistente ou de outra fazenda."));
+        Lote lote = codLote == null ? null : loteRepository.findByLoteIdAndFazendaFazendaId(codLote, contexto.codFazenda())
+                .orElseThrow(() -> erro("Lote inexistente ou de outra fazenda."));
+        return carenciaService.aviso(safra, lote, dtaOperacao);
+    }
+
+    public record DadosVenda(String produto, Long codSafra, Long codLote, String aviso) {}
+
+    @Transactional(readOnly=true)
+    @PreAuthorize("hasRole('PROPRIETARIO')")
+    public DadosVenda dadosVenda(Long colheita, Long pecuaria, LocalDate data) {
+        if ((colheita==null)==(pecuaria==null) || data==null) throw erro("Selecione uma produção de origem e a data da receita.");
+        if (colheita!=null) {
+            var p=producaoColheitaRepository.findByProducaoColheitaIdAndFazendaFazendaId(colheita,contexto.codFazenda()).orElseThrow(()->erro("Colheita não autorizada."));
+            if(data.isBefore(p.getDtaOperacao()) || p.getQuantidade().signum()<=0) throw erro("Colheita sem produção disponível ou posterior à receita.");
+            return new DadosVenda(p.getSafra().getCultura(),p.getSafra().getSafraId(),null,avisoCarencia(p.getSafra().getSafraId(),null,data));
+        }
+        var p=producaoPecuariaRepository.findByProducaoPecuariaIdAndFazendaFazendaId(pecuaria,contexto.codFazenda()).orElseThrow(()->erro("Produção pecuária não autorizada."));
+        if(data.isBefore(p.getDtaOperacao()) || p.getQuantidade().signum()<=0) throw erro("Produção sem quantidade disponível ou posterior à receita.");
+        return new DadosVenda(p.getProduto(),null,p.getLote().getLoteId(),avisoCarencia(null,p.getLote().getLoteId(),data));
     }
 
     @Transactional
@@ -92,6 +122,9 @@ public class LancamentoService {
         response.setCodLote(entidade.getLote() == null ? null : entidade.getLote().getLoteId());
         response.setCodTarefa(
                 entidade.getTarefa() == null ? null : entidade.getTarefa().getTarefaId());
+        response.setCodProducaoColheita(entidade.getCodProducaoColheita());
+        response.setCodProducaoPecuaria(entidade.getCodProducaoPecuaria());
+        response.setProduto(entidade.getProduto());
         response.setCompraEstoque(entidade.isCompraEstoque());
         response.setAvisoCarencia(entidade.getAvisoCarencia());
         return response;
@@ -148,11 +181,18 @@ public class LancamentoService {
                                         && l.getReferencia().equals(entidade.getReferencia())
                                         && l.getEmitente().equals(entidade.getEmitente())))
             throw erro("Origem financeira já registrada; consulte o lançamento existente.");
-        if (entidade.getTipo().equals("RECEITA")
-                && entidade.getCategoria().equalsIgnoreCase("VENDA"))
-            entidade.setAvisoCarencia(
-                    carenciaService.aviso(
-                            entidade.getSafra(), entidade.getLote(), entidade.getDtaOperacao()));
+        if (entidade.getTipo().equals("RECEITA") && entidade.getCategoria().equalsIgnoreCase("VENDA")) {
+            var venda = dadosVenda(request.getCodProducaoColheita(),request.getCodProducaoPecuaria(),request.getDtaOperacao());
+            if (request.getCodSafra()!=null && !Objects.equals(request.getCodSafra(),venda.codSafra()) || request.getCodLote()!=null && !Objects.equals(request.getCodLote(),venda.codLote())) throw erro("Destino incompatível com a produção selecionada.");
+            if (entidade.getTarefa()!=null) throw erro("Venda da produção não deve ser vinculada a tarefa.");
+            if (!Objects.equals(venda.aviso(),request.getAvisoConfirmado())) throw erro("Consulte e confirme o aviso de carência atualizado antes de registrar a venda.");
+            entidade.setSafra(venda.codSafra()==null?null:safraRepository.findById(venda.codSafra()).orElseThrow());
+            entidade.setLote(venda.codLote()==null?null:loteRepository.findById(venda.codLote()).orElseThrow());
+            entidade.setProduto(venda.produto());
+            entidade.setCodProducaoColheita(request.getCodProducaoColheita());
+            entidade.setCodProducaoPecuaria(request.getCodProducaoPecuaria());
+            entidade.setAvisoCarencia(venda.aviso());
+        } else if (request.getCodProducaoColheita()!=null || request.getCodProducaoPecuaria()!=null) throw erro("Origem produtiva é aplicável somente à venda da produção.");
     }
 
     private void validarDestino(Safra safra, Lote lote, Tarefa tarefa) {

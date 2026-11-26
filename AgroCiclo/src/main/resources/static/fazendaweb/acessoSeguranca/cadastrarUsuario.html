@@ -21,7 +21,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -90,12 +90,12 @@
                 <form id="cadastrarUsuario" method="post">
                     <div class="agroFields">
                         <label>Funcionário vinculado<select name="funcionario" required><option value="">Selecione um funcionário</option></select></label>
-                        <label>Login<input name="login" type="text" required maxlength="80" autocomplete="off" placeholder="Ex.: nome.sobrenome"></label>
+                        <label>E-mail de acesso<input name="login" type="email" required maxlength="254" autocomplete="off" placeholder="nome@exemplo.com"></label>
                         <label>Perfil fixo<select name="perfil" required><option value="">Selecione um perfil</option><option value="PROPRIETARIO">Proprietário</option><option value="GERENTE_CAMPO">Gerente de Campo</option><option value="OPERADOR">Operador</option></select></label>
                         <label>Senha<input name="senha" type="password" required minlength="10" maxlength="72" autocomplete="new-password"></label>
                         <label>E-mail para alertas<input name="email" type="email" autocomplete="email"></label>
                     </div>
-                    <p id="vinculoConta" class="agroNote" hidden></p>
+                    <fieldset id="fazendasConta"><legend>Fazendas autorizadas</legend></fieldset><p id="vinculoConta" class="agroNote" hidden></p>
                     <div class="agroActions">
                         <button class="agroBtn" type="submit" disabled>Cadastrar usuário</button>
                         <a class="agroBtn agroSecondary" href="acessoSeguranca.html">Cancelar</a>

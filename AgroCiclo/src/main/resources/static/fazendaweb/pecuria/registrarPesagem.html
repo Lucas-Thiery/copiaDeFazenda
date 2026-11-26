@@ -20,7 +20,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -54,7 +54,7 @@
             <div class="userAvatar">L</div>
             <div class="userInfo">
                 <strong>Proprietário</strong>
-                <span>Fazenda Talismã</span>
+                <span>Carregando propriedade…</span>
             </div>
         </div>
     </aside>
@@ -66,7 +66,7 @@
                 AgroCiclo / Pecuária / <strong>Registrar pesagem</strong>
             </div>
             <div class="topActions">
-                <select class="selectFazenda"><option>Fazenda Talismã</option></select>
+                <select class="selectFazenda"><option>Carregando propriedade…</option></select>
                 <button class="btnIcon"><i data-lucide="bell"></i></button>
                 <button class="btnIcon"><i data-lucide="user"></i></button>
             </div>
@@ -82,48 +82,12 @@
                 <button class="btnSecundario" onclick="window.location.href='pecuaria.html'">Voltar ao painel</button>
             </div>
 
-            <section class="cardSecao">
-                <div class="cardSecaoHeader">
-                    <h3>Dados da pesagem</h3>
-                </div>
-
-                <form class="formCadastroPropriedade" onsubmit="event.preventDefault(); alert('Esta tela ainda não está conectada à API. Nenhum dado foi salvo.');">
-                    <div class="linhaForm">
-                        <label>Lote de Animais
-                            <select class="selectForm" required>
-                                <option value="">Selecione o lote...</option>
-                                <option value="lote1">LOTE-BOV-01 (Bovinos de Corte - 45 animais)</option>
-                                <option value="lote2">LOTE-BOV-02 (Bovinos de Leite - 20 animais)</option>
-                            </select>
-                        </label>
-                        <label>Data da Pesagem
-                            <input type="date" class="selectForm" required>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Peso Médio por Animal (kg)
-                            <input type="text" placeholder="Ex.: 380,5 kg" required>
-                        </label>
-                        <label>Peso Total do Lote (kg) - Opcional
-                            <input type="text" placeholder="Ex.: 17.122 kg">
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label style="flex: 1;">Observações sobre a pesagem
-                            <input type="text" placeholder="Informe condições de jejum, balança utilizada ou desvios observados">
-                        </label>
-                    </div>
-
-                    <div class="botoesAcao">
-                        <button type="button" class="btnCancelar" onclick="window.location.href='pecuaria.html'">Cancelar</button>
-                        <button type="submit" class="botaoC" style="margin:0; width: auto; padding: 10px 24px;">Registar pesagem</button>
-                    </div>
-                </form>
-            </section>
+            <section class="cardSecao"><div class="cardSecaoHeader"><h3>Pesagem individual ou por lote (preencha apenas um destino)</h3></div><form class="formCadastroPropriedade" data-operacao="/api/pesagens" data-method="POST" ><div class="linhaForm"><label>Animal<select class="selectForm" name="codAnimal" data-ref="/api/animais" data-id="animalId" data-label="identificacao"><option value="">Selecione...</option></select></label><label>Lote de animais<select class="selectForm" name="codLote" data-ref="/api/lotes" data-id="loteId" data-label="identificacao"><option value="">Selecione...</option></select></label></div><div class="linhaForm"><label>Data da pesagem<input type="date" name="dtaPesagem" data-past="true" required></label><label>Peso (kg)<input type="number" name="peso" step="any" min="0" required></label></div><div class="linhaForm"><label>Observação<input type="text" name="observacao"></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/pesagens" aria-live="polite"></div></div></section>
         </main>
     </div>
     <script>lucide.createIcons();</script>
+<script src="../js/agrociclo-api.js"></script>
+
+<script src="../js/fluxos-api.js"></script>
 </body>
 </html>

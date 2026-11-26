@@ -20,7 +20,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -54,7 +54,7 @@
             <div class="userAvatar">L</div>
             <div class="userInfo">
                 <strong>Proprietário</strong>
-                <span>Fazenda Talismã</span>
+                <span>Carregando propriedade…</span>
             </div>
         </div>
     </aside>
@@ -65,7 +65,7 @@
                 AgroCiclo / Maquinário e frota / <strong>Cadastrar maquinário</strong>
             </div>
             <div class="topActions">
-                <select class="selectFazenda"><option>Fazenda Talismã</option></select>
+                <select class="selectFazenda"><option>Carregando propriedade…</option></select>
                 <button class="btnIcon"><i data-lucide="bell"></i></button>
                 <button class="btnIcon"><i data-lucide="user"></i></button>
             </div>
@@ -82,65 +82,14 @@
                 <button class="btnSecundario" onclick="window.location.href='maquinarioFrota.html'">Voltar ao painel</button>
             </div>
 
-            <section class="cardSecao">
-                <div class="cardSecaoHeader">
-                    <h3>Dados do Equipamento</h3>
-                </div>
-
-                <form class="formCadastroPropriedade" onsubmit="event.preventDefault(); alert('Esta tela ainda não está conectada à API. Nenhum dado foi salvo.');">
-                    <div class="linhaForm">
-                        <label>Modelo do Equipamento
-                            <input type="text" placeholder="Ex.: Trator John Deere 7200J" required>
-                        </label>
-                        <label>Identificação / Placa / Tombo
-                            <input type="text" placeholder="Ex.: TR-01 ou ABC-1234" required>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Tipo de Equipamento
-                            <select class="selectForm" required>
-                                <option value="">Selecione o tipo...</option>
-                                <option value="trator">Trator de Rodas / Esteira</option>
-                                <option value="colheitadeira">Colheitadeira</option>
-                                <option value="caminhao">Camião / Caminhonete</option>
-                                <option value="implemento">Implemento Agrícola</option>
-                            </select>
-                        </label>
-                        <label>Horímetro / Quilometragem Inicial
-                            <input type="text" placeholder="Ex.: 4.520 horas ou 85.000 km" required>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Ano de Fabricação
-                            <input type="text" placeholder="Ex.: 2022">
-                        </label>
-                        <label>Status Operacional
-                            <select class="selectForm" required>
-                                <option value="disponivel">Disponível em Operação</option>
-                                <option value="manutencao">Em Manutenção / Oficina</option>
-                                <option value="inativo">Inativo / Baixado</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label style="flex: 1;">Observações / Especificações Técnicas
-                            <input type="text" placeholder="Informe potência, marca, seguro ou detalhes adicionais">
-                        </label>
-                    </div>
-
-                    <div class="botoesAcao">
-                        <button type="button" class="btnCancelar" onclick="window.location.href='../principal.html'">Cancelar</button>
-                        <button type="submit" class="botaoC" style="margin:0; width: auto; padding: 10px 24px;">Salvar maquinário</button>
-                    </div>
-                </form>
-            </section>
+            <section class="cardSecao"><div class="cardSecaoHeader"><h3>Dados da máquina</h3></div><form class="formCadastroPropriedade" data-operacao="/api/maquinas" data-method="POST" ><div class="linhaForm"><label>Identificação<input type="text" name="identificacao" required></label><label>Modelo<input type="text" name="modelo" required></label></div><div class="linhaForm"><label>Ano<input type="number" name="ano" step="1" required></label><label>Chassi<input type="text" name="chassi"></label></div><div class="linhaForm"><label>Máquina abastecível<select class="selectForm" name="abastecivel" data-type="boolean"><option value="false">Não</option><option value="true">Sim</option></select></label><label>Unidade do medidor<select class="selectForm" name="unidadeMedidor"><option value="">Selecione...</option><option value="HORAS">Horas</option><option value="KM">Km</option></select></label></div><div class="linhaForm"><label>Leitura acumulada do medidor<input type="number" name="leitura" step="any" min="0"></label><label>Data da leitura<input type="date" name="dtaLeitura"></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/maquinas" aria-live="polite"></div></div></section>
         </main>
     </div>
     <script>
         lucide.createIcons();
     </script>
+<script src="../js/agrociclo-api.js"></script>
+
+<script src="../js/fluxos-api.js"></script>
 </body>
 </html>

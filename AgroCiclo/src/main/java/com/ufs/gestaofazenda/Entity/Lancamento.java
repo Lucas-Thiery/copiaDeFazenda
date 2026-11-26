@@ -70,6 +70,10 @@ public class Lancamento {
     @Column(name = "compra_estoque", nullable = true)
     public boolean compraEstoque = false;
 
+    @Column(name="cod_producao_colheita") public Long codProducaoColheita;
+    @Column(name="cod_producao_pecuaria") public Long codProducaoPecuaria;
+    @Column(name="produto",length=2000) public String produto;
+
     @Column(name = "aviso_carencia", nullable = true, length = 2000)
     public String avisoCarencia;
 }

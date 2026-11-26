@@ -19,7 +19,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -52,7 +52,7 @@
             <div class="userAvatar">L</div>
             <div class="userInfo">
                 <strong>Proprietário</strong>
-                <span>Fazenda Talismã</span>
+                <span>Carregando propriedade…</span>
             </div>
         </div>
     </aside>
@@ -63,7 +63,7 @@
                 AgroCiclo / Maquinário e frota / <strong>Registar abastecimento</strong>
             </div>
             <div class="topActions">
-                <select class="selectFazenda"><option>Fazenda Talismã</option></select>
+                <select class="selectFazenda"><option>Carregando propriedade…</option></select>
                 <button class="btnIcon"><i data-lucide="bell"></i></button>
                 <button class="btnIcon"><i data-lucide="user"></i></button>
             </div>
@@ -79,80 +79,15 @@
                 <button class="btnSecundario" onclick="window.location.href='maquinarioFrota.html'">Voltar ao painel</button>
             </div>
 
-            <section class="cardSecao">
-                <div class="cardSecaoHeader">
-                    <h3>Dados do Abastecimento</h3>
-                </div>
-
-                <form class="formCadastroPropriedade" onsubmit="event.preventDefault(); alert('Esta tela ainda não está conectada à API. Nenhum dado foi salvo.');">
-                    <div class="linhaForm">
-                        <label>Equipamento / Veículo
-                            <select class="selectForm" required>
-                                <option value="">Selecione o maquinário...</option>
-                                <option value="maq1">Trator John Deere 7200J (TR-01)</option>
-                                <option value="maq2">Colheitadeira STS (COL-02)</option>
-                                <option value="maq3">Camião Mercedes (CAM-05)</option>
-                            </select>
-                        </label>
-                        <label>Tipo de Combustível
-                            <select class="selectForm" required>
-                                <option value="">Selecione o combustível...</option>
-                                <option value="s10">Diesel S10</option>
-                                <option value="s500">Diesel S500</option>
-                                <option value="gasolina">Gasolina Comum</option>
-                                <option value="etanol">Etanol</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Data e Hora do Abastecimento
-                            <input type="datetime-local" class="selectForm" required>
-                        </label>
-                        <label>Horímetro / Quilometragem Atual
-                            <input type="text" placeholder="Ex.: 4.595 horas ou 86.200 km" required>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Quantidade (Litros)
-                            <input type="text" placeholder="Ex.: 220" required>
-                        </label>
-                        <label>Valor Total (R$)
-                            <input type="text" placeholder="Ex.: 1.280,00" required>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Origem do Combustível / Tanque
-                            <select class="selectForm" required>
-                                <option value="tanque1">Tanque Principal Fazenda (Sede)</option>
-                                <option value="comboio">Comboio Móvel de Campo</option>
-                                <option value="posto">Posto Externo / Comercial</option>
-                            </select>
-                        </label>
-                        <label>Motorista / Operador
-                            <input type="text" placeholder="Ex.: João da Silva">
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label style="flex: 1;">Observações Gerais
-                            <input type="text" placeholder="Ex.: Tanque cheio antes do plantio do Talhão 02">
-                        </label>
-                    </div>
-
-                    <div class="botoesAcao">
-                        <button type="button" class="btnCancelar" onclick="window.location.href='../principal.html'">Cancelar</button>
-                        <button type="submit" class="botaoC" style="margin:0; width: auto; padding: 10px 24px;">Salvar abastecimento</button>
-                    </div>
-                </form>
-            </section>
+            <section class="cardSecao"><div class="cardSecaoHeader"><h3>Abastecimento</h3></div><form class="formCadastroPropriedade" data-operacao="/api/abastecimentos" data-method="POST" ><div class="linhaForm"><label>Máquina<select class="selectForm" name="codMaquina" data-ref="/api/maquinas/opcoes" data-id="maquinaId" data-label="identificacao" required><option value="">Selecione...</option></select></label><label>Data da operação<input type="date" name="dtaOperacao" data-past="true" required></label></div><div class="linhaForm"><label>Litros<input type="number" name="litros" step="any" min="0" required></label><label>Custo (R$)<input type="number" name="custo" step="any" min="0" required></label></div><div class="linhaForm"><label>Leitura acumulada do medidor<input type="number" name="leitura" step="any" min="0"></label><label>Referência única do documento/operação<input type="text" name="referencia" required></label></div><div class="linhaForm"><label>Safra<select class="selectForm" name="codSafra" data-ref="/api/safras/opcoes" data-id="safraId" data-label="identificacao"><option value="">Selecione...</option></select></label><label>Lote de animais<select class="selectForm" name="codLote" data-ref="/api/lotes" data-id="loteId" data-label="identificacao"><option value="">Selecione...</option></select></label></div><div class="linhaForm"><label>Tarefa<select class="selectForm" name="codTarefa" data-ref="/api/tarefas" data-id="tarefaId" data-label="atividade"><option value="">Selecione...</option></select></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/abastecimentos" aria-live="polite"></div></div></section>
         </main>
     </div>
     <script>
         lucide.createIcons();
     </script>
 
+<script src="../js/agrociclo-api.js"></script>
+
+<script src="../js/fluxos-api.js"></script>
 </body>
 </html>

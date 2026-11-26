@@ -29,7 +29,9 @@ public class FazendaService {
     public List<FazendaDTO.FazendaResponse> listar(int pagina, int tamanho) {
         if (pagina < 0 || tamanho < 1 || tamanho > 500)
             throw erro("Paginação inválida; use tamanho entre 1 e 500.");
-        return contexto.usuario().getFazendas().stream().toList().stream()
+        return contexto.usuario().getFazendas().stream()
+                .sorted(Comparator.comparing(Fazenda::getFazendaId))
+                .skip((long) pagina * tamanho).limit(tamanho)
                 .map(this::converterParaResponse)
                 .toList();
     }

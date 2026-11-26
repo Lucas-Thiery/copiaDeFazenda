@@ -2,7 +2,7 @@
 
 Backend reorganizado nas camadas `Entity`, `DTO`, `Repository`, `Service` e `Controller`, em `com.ufs.gestaofazenda`.
 
-**Leia [RELATORIO_ENTREGA.md](RELATORIO_ENTREGA.md)** para funcionalidades verificadas, limitações e rastreabilidade. A entrega implementa APIs dos três incrementos. As telas originais foram preservadas e apenas parte delas está integrada; o sistema completo ainda requer aceitação e finalização da interface.
+**Estado atual:** revisão de fontes de 26/11/2026, ainda não homologada. Consulte [mudanças, testes e pendências](docs/ATUALIZACAO_2026-11-26.md) antes de executar. Os relatórios anteriores são históricos. A entrada correta é o projeto `AgroCiclo/` e a URL `http://localhost:8080/`; não abra o HTML da raiz do ZIP diretamente.
 
 ## Executar no Windows (PowerShell)
 
@@ -29,7 +29,10 @@ Abra `http://localhost:8080/` e crie sua conta de proprietário com e-mail e sen
 
 ```bash
 cp .env.example .env
-# Configure DB_URL, DB_USER e DB_PASSWORD no ambiente.
+# Edite .env e use a mesma senha em POSTGRES_PASSWORD e DB_PASSWORD.
+set -a
+. ./.env
+set +a
 docker compose up -d db
 ./mvnw clean verify
 ./mvnw spring-boot:run
@@ -62,5 +65,7 @@ As migrations V1 e V2 do projeto anterior permanecem inalteradas. V3 adapta os r
 - [Testes e evidências](docs/TESTES.md)
 - [Decisões e pendências](docs/DECISOES.md)
 - `docs/historico/`: documentos anteriores, mantidos como histórico; seus estados não descrevem esta entrega.
+
+As migrations V5, V6 e V7 acrescentam recursos incrementais. Faça backup e valide a atualização em uma base de teste antes de aplicar em produção.
 
 SMTP é opcional: configure `SPRING_MAIL_HOST`, `SPRING_MAIL_PORT`, `SPRING_MAIL_USERNAME` e `SPRING_MAIL_PASSWORD` conforme seu provedor. Cadastre o e-mail do usuário via `PUT /api/usuarios/{id}/email`. O endpoint de envio informa aceitação, falha ou resultado não confirmado, sem apagar os alertas e sem prometer entrega na caixa de entrada.

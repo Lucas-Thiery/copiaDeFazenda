@@ -144,6 +144,15 @@ public class AlertaService {
                 .toList();
     }
 
+    @Transactional(readOnly = true)
+    public List<AlertaDTO.AlertaResponse> consultarIntervalo(LocalDate inicio, LocalDate fim, String categoria) {
+        if (inicio == null || fim == null || fim.isBefore(inicio)) throw new ResponseStatusException(HttpStatus.BAD_REQUEST,"Período inválido.");
+        // A antecedência é avaliada na data final; itens sem data são condições atuais.
+        return consultar(fim,categoria).stream().filter(a -> a.getDtaReferencia()==null ||
+                Set.of("CONFIGURACAO","ESTOQUE_MINIMO","VALIDADE_PENDENTE").contains(a.getCategoria()) ||
+                (!a.getDtaReferencia().isBefore(inicio) && !a.getDtaReferencia().isAfter(fim))).toList();
+    }
+
     public AlertaDTO.EnvioResponse enviar() {
         String email = contexto.usuario().getEmail();
         if (email == null || !email.matches("^[^@ ]+@[^@ ]+[.][^@ ]+$"))

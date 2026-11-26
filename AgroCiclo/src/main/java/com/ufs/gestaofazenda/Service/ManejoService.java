@@ -28,6 +28,16 @@ public class ManejoService {
     private final SafraRepository safraRepository;
 
     @Transactional(readOnly = true)
+    @PreAuthorize("hasAnyRole('PROPRIETARIO','GERENTE_CAMPO','OPERADOR')")
+    public List<Map<String, Object>> opcoes(int pagina, int tamanho) {
+        if (pagina < 0 || tamanho < 1 || tamanho > 500) throw erro("Paginação inválida.");
+        return manejoRepository.findAllByFazendaFazendaId(contexto.codFazenda(),
+                PageRequest.of(pagina, tamanho, org.springframework.data.domain.Sort.by("manejoId")))
+                .stream().map(e -> Map.<String,Object>of("manejoId", e.getManejoId(),
+                        "operacao", e.getOperacao())).toList();
+    }
+
+    @Transactional(readOnly = true)
     @PreAuthorize("hasAnyRole('PROPRIETARIO','GERENTE_CAMPO')")
     public List<ManejoDTO.ManejoResponse> listar(int pagina, int tamanho) {
         if (pagina < 0 || tamanho < 1 || tamanho > 500)

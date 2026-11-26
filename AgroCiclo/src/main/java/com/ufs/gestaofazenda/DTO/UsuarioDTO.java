@@ -15,7 +15,7 @@ public class UsuarioDTO {
         @Email public String email;
         @NotNull public Long codFuncionario;
 
-        @NotBlank public String login;
+        @NotBlank @Email @Size(max=254) public String login;
 
         @NotNull public Perfil perfil;
 

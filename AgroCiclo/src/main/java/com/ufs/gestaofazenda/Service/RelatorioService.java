@@ -24,6 +24,7 @@ public class RelatorioService {
     private final ContextoUsuario contexto;
     private final CustoService custoService;
     private final SafraRepository safraRepository;
+    private final TalhaoRepository talhaoRepository;
     private final LoteRepository loteRepository;
     private final AnimalRepository animalRepository;
     private final AplicacaoRepository aplicacaoRepository;
@@ -33,6 +34,18 @@ public class RelatorioService {
     private final LiquidacaoRepository liquidacaoRepository;
 
     @Transactional(readOnly = true)
+    public void validar(String tipo, LocalDate inicio, LocalDate fim, Long codSafra, Long codLote, Long codAnimal, Long codTalhao) {
+        if (inicio == null || fim == null || fim.isBefore(inicio)) throw erro("Período inválido.");
+        if (!Set.of("custos","produtividade","produtivo","sanitario","aplicacoes","financeiro").contains(tipo)) throw erro("Tipo de relatório inválido.");
+        Long fazenda = contexto.codFazenda();
+        if (codSafra != null && safraRepository.findBySafraIdAndFazendaFazendaId(codSafra,fazenda).isEmpty()) throw erro("Safra não autorizada.");
+        if (codLote != null && loteRepository.findByLoteIdAndFazendaFazendaId(codLote,fazenda).isEmpty()) throw erro("Lote não autorizado.");
+        if (codAnimal != null && animalRepository.findByAnimalIdAndFazendaFazendaId(codAnimal,fazenda).isEmpty()) throw erro("Animal não autorizado.");
+        if (codTalhao != null && (!Set.of("produtividade","produtivo").contains(tipo) || talhaoRepository.findByTalhaoIdAndFazendaFazendaId(codTalhao,fazenda).isEmpty() || codLote != null || codAnimal != null)) throw erro("Filtro de talhão inválido para este relatório.");
+        if (tipo.equals("custos") && codAnimal != null) throw erro("Custos não são apurados por animal individual.");
+    }
+
+    @Transactional(readOnly = true)
     public RelatorioDTO.RelatorioResponse gerar(
             String tipo,
             LocalDate inicio,
@@ -40,6 +53,13 @@ public class RelatorioService {
             Long codSafra,
             Long codLote,
             Long codAnimal) {
+        return gerar(tipo, inicio, fim, codSafra, codLote, codAnimal, null);
+    }
+
+    @Transactional(readOnly = true)
+    public RelatorioDTO.RelatorioResponse gerar(String tipo, LocalDate inicio, LocalDate fim,
+            Long codSafra, Long codLote, Long codAnimal, Long codTalhao) {
+        validar(tipo,inicio,fim,codSafra,codLote,codAnimal,codTalhao);
         if (fim.isBefore(inicio)) throw erro("Período inválido.");
         Long fazenda = contexto.codFazenda();
         if (codSafra != null
@@ -59,6 +79,7 @@ public class RelatorioService {
         if (codSafra != null) r.getFiltros().put("codSafra", codSafra);
         if (codLote != null) r.getFiltros().put("codLote", codLote);
         if (codAnimal != null) r.getFiltros().put("codAnimal", codAnimal);
+        if (codTalhao != null) r.getFiltros().put("codTalhao",codTalhao);
         switch (tipo) {
             case "custos" -> {
                 if (codAnimal != null) throw erro("Custos não são apurados por animal individual.");
@@ -107,7 +128,8 @@ public class RelatorioService {
                 if (codLote == null && codAnimal == null)
                     for (var p : producaoColheitaRepository.findAllByFazendaFazendaId(fazenda)) {
                         if (!periodo(p.getDtaOperacao(), inicio, fim)
-                                || codSafra != null && !p.getSafra().getSafraId().equals(codSafra))
+                                || codSafra != null && !p.getSafra().getSafraId().equals(codSafra)
+                                || codTalhao != null && !p.getSafra().getTalhao().getTalhaoId().equals(codTalhao))
                             continue;
                         BigDecimal area = p.getSafra().getAreaPlantadaHa();
                         linha(
@@ -128,7 +150,7 @@ public class RelatorioService {
                                 "",
                                 p.getSafra().getSafraId());
                     }
-                if (codSafra == null)
+                if (codSafra == null && codTalhao == null)
                     for (var p : producaoPecuariaRepository.findAllByFazendaFazendaId(fazenda)) {
                         if (!periodo(p.getDtaOperacao(), inicio, fim)
                                 || codLote != null && !p.getLote().getLoteId().equals(codLote)

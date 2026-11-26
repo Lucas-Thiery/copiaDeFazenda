@@ -25,6 +25,12 @@ public class FuncionarioController {
         return ResponseEntity.ok(funcionarioService.listar(pagina, tamanho));
     }
 
+    @GetMapping("/opcoes")
+    public ResponseEntity<List<java.util.Map<String,Object>>> opcoes(
+            @RequestParam(defaultValue="0") int pagina, @RequestParam(defaultValue="100") int tamanho) {
+        return ResponseEntity.ok(funcionarioService.opcoes(pagina,tamanho));
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<FuncionarioDTO.FuncionarioResponse> buscarPorId(@PathVariable Long id) {
         return ResponseEntity.ok(funcionarioService.buscarPorId(id));

@@ -26,6 +26,16 @@ public class MaquinaService {
     private final MaquinaRepository maquinaRepository;
 
     @Transactional(readOnly = true)
+    @PreAuthorize("hasAnyRole('PROPRIETARIO','GERENTE_CAMPO','OPERADOR')")
+    public List<Map<String, Object>> opcoes(int pagina, int tamanho) {
+        if (pagina < 0 || tamanho < 1 || tamanho > 500) throw erro("Paginação inválida.");
+        return maquinaRepository.findAllByFazendaFazendaId(contexto.codFazenda(),
+                PageRequest.of(pagina, tamanho, org.springframework.data.domain.Sort.by("maquinaId")))
+                .stream().map(e -> Map.<String,Object>of("maquinaId", e.getMaquinaId(),
+                        "identificacao", e.getIdentificacao(), "unidadeMedidor", e.getUnidadeMedidor()==null ? "" : e.getUnidadeMedidor())).toList();
+    }
+
+    @Transactional(readOnly = true)
     @PreAuthorize("hasAnyRole('PROPRIETARIO','GERENTE_CAMPO')")
     public List<MaquinaDTO.MaquinaResponse> listar(int pagina, int tamanho) {
         if (pagina < 0 || tamanho < 1 || tamanho > 500)

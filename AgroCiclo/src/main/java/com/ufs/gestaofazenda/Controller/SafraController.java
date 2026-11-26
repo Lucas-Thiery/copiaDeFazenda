@@ -25,6 +25,12 @@ public class SafraController {
         return ResponseEntity.ok(safraService.listar(pagina, tamanho));
     }
 
+    @GetMapping("/opcoes")
+    public ResponseEntity<List<java.util.Map<String,Object>>> opcoes(
+            @RequestParam(defaultValue="0") int pagina, @RequestParam(defaultValue="100") int tamanho) {
+        return ResponseEntity.ok(safraService.opcoes(pagina,tamanho));
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<SafraDTO.SafraResponse> buscarPorId(@PathVariable Long id) {
         return ResponseEntity.ok(safraService.buscarPorId(id));

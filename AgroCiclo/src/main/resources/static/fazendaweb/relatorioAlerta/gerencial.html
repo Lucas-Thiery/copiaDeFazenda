@@ -21,7 +21,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -93,9 +93,9 @@
                         <label>Data inicial<input type="date" name="inicio" required></label>
                         <label>Data final<input type="date" name="fim" required></label>
                         <label>Tipo de relatório<select name="tipo"><option value="financeiro">Financeiro</option><option value="sanitario">Histórico sanitário</option><option value="produtivo">Histórico produtivo</option><option value="aplicacoes">Histórico de aplicações</option></select></label>
-                        <label>Código da safra<input name="codSafra" type="number" min="1" step="1" placeholder="Opcional"></label>
-                        <label>Código do lote<input name="codLote" type="number" min="1" step="1" placeholder="Opcional"></label>
-                        <label>Código do animal<input name="codAnimal" type="number" min="1" step="1" placeholder="Opcional"></label>
+                        <label>Safra<select name="codSafra"><option value="">Todos</option></select></label>
+                        <label>Lote<select name="codLote"><option value="">Todos</option></select></label>
+                        <label>Animal<select name="codAnimal"><option value="">Todos</option></select></label>
                     </div>
                     <div class="agroActions">
                         <button class="agroBtn" type="submit" disabled>Gerar relatório</button>

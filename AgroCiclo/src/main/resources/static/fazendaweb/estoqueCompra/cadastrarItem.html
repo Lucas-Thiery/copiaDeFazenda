@@ -20,7 +20,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -54,7 +54,7 @@
             <div class="userAvatar">L</div>
             <div class="userInfo">
                 <strong>Proprietário</strong>
-                <span>Fazenda Talismã</span>
+                <span>Carregando propriedade…</span>
             </div>
         </div>
     </aside>
@@ -66,7 +66,7 @@
                 AgroCiclo / Estoque e compras / <strong>Cadastrar item</strong>
             </div>
             <div class="topActions">
-                <select class="selectFazenda"><option>Fazenda Talismã</option></select>
+                <select class="selectFazenda"><option>Carregando propriedade…</option></select>
                 <button class="btnIcon"><i data-lucide="bell"></i></button>
                 <button class="btnIcon"><i data-lucide="user"></i></button>
             </div>
@@ -82,68 +82,12 @@
                 <button class="btnSecundario" onclick="window.location.href='estoqueCompras.html'">Voltar ao painel</button>
             </div>
 
-            <section class="cardSecao">
-                <div class="cardSecaoHeader">
-                    <h3>Informações do produto</h3>
-                </div>
-
-                <form class="formCadastroPropriedade" onsubmit="event.preventDefault(); alert('Esta tela ainda não está conectada à API. Nenhum dado foi salvo.');">
-                    <div class="linhaForm">
-                        <label>Nome do Item
-                            <input type="text" placeholder="Ex.: NPK 04-14-08 ou Vacina Aftosa" required>
-                        </label>
-                        <label>Categoria
-                            <select class="selectForm" required>
-                                <option value="">Selecione a categoria...</option>
-                                <option value="fertilizantes">Fertilizantes e Corretivos</option>
-                                <option value="defensivos">Defensivos Agrícolas</option>
-                                <option value="sementes">Sementes e Mudas</option>
-                                <option value="veterinaria">Sanidade / Veterinária</option>
-                                <option value="racao">Nutrição / Ração</option>
-                                <option value="pecas">Peças e Manutenção</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Unidade de Medida
-                            <select class="selectForm" required>
-                                <option value="">Selecione a unidade...</option>
-                                <option value="kg">Quilograma (kg)</option>
-                                <option value="sc">Saca (sc)</option>
-                                <option value="l">Litro (l)</option>
-                                <option value="dose">Dose</option>
-                                <option value="un">Unidade (un)</option>
-                            </select>
-                        </label>
-                        <label>Estoque Mínimo (Alerta)
-                            <input type="number" placeholder="Ex.: 10" required>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Quantidade Inicial em Estoque
-                            <input type="text" placeholder="Ex.: 50" required>
-                        </label>
-                        <label>Custo Unitário Estimado (R$)
-                            <input type="text" placeholder="Ex.: 120,00">
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label style="flex: 1;">Observações ou Localização no Armazém
-                            <input type="text" placeholder="Ex.: Galpão Principal, Corredor B">
-                        </label>
-                    </div>
-
-                    <div class="botoesAcao">
-                        <button type="button" class="btnCancelar" onclick="window.location.href='estoqueCompras.html'">Cancelar</button>
-                        <button type="submit" class="botaoC" style="margin:0; width: auto; padding: 10px 24px;">Salvar item</button>
-                    </div>
-                </form>
-            </section>
+            <section class="cardSecao"><div class="cardSecaoHeader"><h3>Dados do item</h3></div><form class="formCadastroPropriedade" data-operacao="/api/estoque/itens" data-method="POST" ><div class="linhaForm"><label>Codigo<input type="text" name="codigo"></label><label>Nome<input type="text" name="nome" required></label></div><div class="linhaForm"><label>Categoria<select class="selectForm" name="categoria" required><option value="">Selecione...</option><option value="INSUMO">Insumo</option><option value="DEFENSIVO">Defensivo</option><option value="RACAO">Racao</option><option value="VACINA">Vacina</option><option value="MEDICAMENTO">Medicamento</option></select></label><label>Unidade de medida<input type="text" name="unidadeMedida" required></label></div><div class="linhaForm"><label>Estoque mínimo<input type="number" name="estoqueMinimo" step="any" min="0" required></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/estoque/itens" aria-live="polite"></div></div></section>
         </main>
     </div>
     <script>lucide.createIcons();</script>
+<script src="../js/agrociclo-api.js"></script>
+
+<script src="../js/fluxos-api.js"></script>
 </body>
 </html>

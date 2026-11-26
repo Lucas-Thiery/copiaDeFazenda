@@ -20,7 +20,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -54,7 +54,7 @@
             <div class="userAvatar">L</div>
             <div class="userInfo">
                 <strong>Proprietário</strong>
-                <span>Fazenda Talismã</span>
+                <span>Carregando propriedade…</span>
             </div>
         </div>
     </aside>
@@ -66,7 +66,7 @@
                 AgroCiclo / Sanidade animal / <strong>Registrar aplicação</strong>
             </div>
             <div class="topActions">
-                <select class="selectFazenda"><option>Fazenda Talismã</option></select>
+                <select class="selectFazenda"><option>Carregando propriedade…</option></select>
                 <button class="btnIcon"><i data-lucide="bell"></i></button>
                 <button class="btnIcon"><i data-lucide="user"></i></button>
             </div>
@@ -82,65 +82,12 @@
                 <button class="btnSecundario" onclick="window.location.href='calendarioSanitario.html'">Voltar ao calendário</button>
             </div>
 
-            <section class="cardSecao">
-                <div class="cardSecaoHeader">
-                    <h3>Dados da aplicação realizada</h3>
-                </div>
-
-                <form class="formCadastroPropriedade" onsubmit="event.preventDefault(); alert('Esta tela ainda não está conectada à API. Nenhum dado foi salvo.');">
-                    <div class="linhaForm">
-                        <label>Ação Agendada (Opcional)
-                            <select class="selectForm">
-                                <option value="">Selecionar do agendamento...</option>
-                                <option value="ag1">15/05/2026 - Vacinação Aftosa (LOTE-BOV-01)</option>
-                                <option value="ag2">22/05/2026 - Vermifugação (LOTE-BOV-02)</option>
-                            </select>
-                        </label>
-                        <label>Lote Tratado
-                            <select class="selectForm" required>
-                                <option value="">Selecione o lote...</option>
-                                <option value="lote1">LOTE-BOV-01 (Bovinos de Corte - 45 animais)</option>
-                                <option value="lote2">LOTE-BOV-02 (Bovinos de Leite - 20 animais)</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Data da Execução
-                            <input type="date" class="selectForm" required>
-                        </label>
-                        <label>Produto Utilizado (Estoque)
-                            <select class="selectForm" required>
-                                <option value="">Selecione o produto...</option>
-                                <option value="prod1">Vacina Aftosa (Doses)</option>
-                                <option value="prod2">Vermífugo Injetável 500ml</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Quantidade Aplicada / Doses
-                            <input type="text" placeholder="Ex.: 45 doses" required>
-                        </label>
-                        <label>Período de Carência (Dias)
-                            <input type="number" placeholder="Ex.: 30 dias">
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label style="flex: 1;">Observações da Execução / Responsável
-                            <input type="text" placeholder="Informe quem aplicou, lote do fabricante do produto ou reações">
-                        </label>
-                    </div>
-
-                    <div class="botoesAcao">
-                        <button type="button" class="btnCancelar" onclick="window.location.href='calendarioSanitario.html'">Cancelar</button>
-                        <button type="submit" class="botaoC" style="margin:0; width: auto; padding: 10px 24px;">Confirmar aplicação</button>
-                    </div>
-                </form>
-            </section>
+            <section class="cardSecao"><div class="cardSecaoHeader"><h3>Aplicação sanitária</h3></div><form class="formCadastroPropriedade" data-operacao="/api/aplicacoes" data-method="POST" ><div class="linhaForm"><label>Partida de estoque<select class="selectForm" name="codPartida" data-ref="/api/estoque/partidas" data-id="partidaEstoqueId" data-label="codigoLote" required><option value="">Selecione...</option></select></label><label>Animal<select class="selectForm" name="codAnimal" data-ref="/api/animais" data-id="animalId" data-label="identificacao"><option value="">Selecione...</option></select></label></div><div class="linhaForm"><label>Lote de animais<select class="selectForm" name="codLote" data-ref="/api/lotes" data-id="loteId" data-label="identificacao"><option value="">Selecione...</option></select></label><label>Tarefa<select class="selectForm" name="codTarefa" data-ref="/api/tarefas" data-id="tarefaId" data-label="atividade"><option value="">Selecione...</option></select></label></div><div class="linhaForm"><label>Agendamento sanitário<select class="selectForm" name="codAgendamento" data-ref="/api/agendamentos-sanitarios/opcoes" data-id="agendamentoSanitarioId" data-label="dtaPrevista"><option value="">Selecione...</option></select></label><label>Data da operação<input type="date" name="dtaOperacao" data-past="true" required></label></div><div class="linhaForm"><label>Quantidade<input type="number" name="quantidade" step="any" min="0" required></label><label>Unidade<input type="text" name="unidade" required></label></div><div class="linhaForm"><label>Responsável<select class="selectForm" name="codResponsavel" data-ref="/api/funcionarios/opcoes" data-id="funcionarioId" data-label="nome" required><option value="">Selecione...</option></select></label><label>Dosagem informada<input type="text" name="dosagem"></label></div><div class="linhaForm"><label>Orientação técnica documentada<input type="text" name="orientacaoTecnica"></label><label>Carência (dias, se conhecida)<input type="number" name="carenciaDias" step="1" min="0"></label></div><div class="linhaForm"><label>Referência única do documento/operação<input type="text" name="referencia" required></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/aplicacoes" aria-live="polite"></div></div></section>
         </main>
     </div>
     <script>lucide.createIcons();</script>
+<script src="../js/agrociclo-api.js"></script>
+
+<script src="../js/fluxos-api.js"></script>
 </body>
 </html>

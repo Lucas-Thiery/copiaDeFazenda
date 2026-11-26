@@ -20,7 +20,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -54,7 +54,7 @@
             <div class="userAvatar">L</div>
             <div class="userInfo">
                 <strong>Proprietário</strong>
-                <span>Fazenda Talismã</span>
+                <span>Carregando propriedade…</span>
             </div>
         </div>
     </aside>
@@ -66,7 +66,7 @@
                 AgroCiclo / Pessoas e tarefas / <strong>Registrar execução</strong>
             </div>
             <div class="topActions">
-                <select class="selectFazenda"><option>Fazenda Talismã</option></select>
+                <select class="selectFazenda"><option>Carregando propriedade…</option></select>
                 <button class="btnIcon"><i data-lucide="bell"></i></button>
                 <button class="btnIcon"><i data-lucide="user"></i></button>
             </div>
@@ -82,52 +82,11 @@
                 <button class="btnSecundario" onclick="window.location.href='acompanharTarefa.html'">Voltar ao acompanhamento</button>
             </div>
 
-            <section class="cardSecao">
-                <div class="cardSecaoHeader">
-                    <h3>Dados da execução e encerramento</h3>
-                </div>
-
-                <form class="formCadastroPropriedade" onsubmit="event.preventDefault(); alert('Esta tela ainda não está conectada à API. Nenhum dado foi salvo.');">
-                    <div class="linhaForm">
-                        <label>Tarefa Associada
-                            <select class="selectForm" required>
-                                <option value="">Selecione a tarefa pendente...</option>
-                                <option value="tar1">Manutenção de cercas (Pasto Sede) - António Santos</option>
-                                <option value="tar2">Aplicação NPK Talhão 01 - João da Silva</option>
-                            </select>
-                        </label>
-                        <label>Data de Conclusão
-                            <input type="date" class="selectForm" required>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Horas Gastas / Tempo de Execução
-                            <input type="text" placeholder="Ex.: 6 horas ou 1.5 dias" required>
-                        </label>
-                        <label>Status Final
-                            <select class="selectForm" required>
-                                <option value="concluida">Concluída com Sucesso</option>
-                                <option value="parcial">Concluída Parcialmente (Continua amanhã)</option>
-                                <option value="impedimento">Interrompida / Impedimento</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label style="flex: 1;">Relatório de Execução / Ocorrências de Campo
-                            <input type="text" placeholder="Descreva o que foi feito, materiais consumidos ou problemas encontrados durante o serviço">
-                        </label>
-                    </div>
-
-                    <div class="botoesAcao">
-                        <button type="button" class="btnCancelar" onclick="window.location.href='acompanhar-tarefa.html'">Cancelar</button>
-                        <button type="submit" class="botaoC" style="margin:0; width: auto; padding: 10px 24px;">Confirmar execução</button>
-                    </div>
-                </form>
-            </section>
+            <section class="cardSecao"><div class="cardSecaoHeader"><h3>Concluir tarefa</h3></div><form class="formCadastroPropriedade" data-operacao="/api/tarefas/{tarefaId}/concluir" data-method="POST" ><div class="linhaForm"><label>Tarefa<select class="selectForm" name="tarefaId" data-ref="/api/tarefas" data-id="tarefaId" data-label="atividade" required><option value="">Selecione...</option></select></label><label>Início<input type="datetime-local" name="dtaInicio" data-past="true" required></label></div><div class="linhaForm"><label>Fim<input type="datetime-local" name="dtaFim" data-past="true" required></label><label>Observações<input type="text" name="observacoes"></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/tarefas" aria-live="polite"></div></div></section>
         </main>
     </div>
     <script>lucide.createIcons();</script>
+<script src="../js/agrociclo-api.js"></script>
+<script src="../js/fluxos-api.js"></script>
 </body>
 </html>

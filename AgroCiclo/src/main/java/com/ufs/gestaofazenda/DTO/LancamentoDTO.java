@@ -32,6 +32,9 @@ public class LancamentoDTO {
         public Long codLote;
 
         public Long codTarefa;
+        public Long codProducaoColheita;
+        public Long codProducaoPecuaria;
+        public String avisoConfirmado;
     }
 
     @Data
@@ -49,6 +52,9 @@ public class LancamentoDTO {
         public Long codSafra;
         public Long codLote;
         public Long codTarefa;
+        public Long codProducaoColheita;
+        public Long codProducaoPecuaria;
+        public String produto;
         public boolean compraEstoque;
         public String avisoCarencia;
     }

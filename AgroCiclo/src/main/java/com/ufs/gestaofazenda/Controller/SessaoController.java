@@ -22,6 +22,7 @@ public class SessaoController {
         var sessao = new LinkedHashMap<String, Object>();
         sessao.put("login", usuario.getLogin());
         sessao.put("perfil", usuario.getPerfil());
+        sessao.put("paginasBloqueadas", com.ufs.gestaofazenda.Config.PermissoesPaginas.bloqueadas(usuario.getPerfil()));
         sessao.put("usuarioId", usuario.getUsuarioId());
         sessao.put("primeiraFazendaPendente", usuario.primeiraFazendaPendente());
         sessao.put("codFazenda", usuario.primeiraFazendaPendente() ? null : contexto.codFazenda());

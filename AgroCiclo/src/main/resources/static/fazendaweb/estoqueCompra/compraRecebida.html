@@ -20,7 +20,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -55,7 +55,7 @@
             <div class="userAvatar">L</div>
             <div class="userInfo">
                 <strong>Proprietário</strong>
-                <span>Fazenda Talismã</span>
+                <span>Carregando propriedade…</span>
             </div>
         </div>
     </aside>
@@ -67,7 +67,7 @@
                 AgroCiclo / Estoque e compras / <strong>Compra recebida</strong>
             </div>
             <div class="topActions">
-                <select class="selectFazenda"><option>Fazenda Talismã</option></select>
+                <select class="selectFazenda"><option>Carregando propriedade…</option></select>
                 <button class="btnIcon"><i data-lucide="bell"></i></button>
                 <button class="btnIcon"><i data-lucide="user"></i></button>
             </div>
@@ -83,62 +83,11 @@
                 <button class="btnSecundario" onclick="window.location.href='estoqueCompras.html'">Voltar ao painel</button>
             </div>
 
-            <section class="cardSecao">
-                <div class="cardSecaoHeader">
-                    <h3>Detalhes da nota fiscal e receção</h3>
-                </div>
-
-                <form class="formCadastroPropriedade" onsubmit="event.preventDefault(); alert('Esta tela ainda não está conectada à API. Nenhum dado foi salvo.');">
-                    <div class="linhaForm">
-                        <label>Fornecedor
-                            <select class="selectForm" required>
-                                <option value="">Selecione o fornecedor...</option>
-                                <option value="forn1">Cooperativa Agrícola Sul</option>
-                                <option value="forn2">NutriSanidade Animal Ltda</option>
-                            </select>
-                        </label>
-                        <label>Número da Nota Fiscal (NF)
-                            <input type="text" placeholder="Ex.: 000.458.120" required>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Data de Receção
-                            <input type="date" class="selectForm" required>
-                        </label>
-                        <label>Item Adquirido (Estoque)
-                            <select class="selectForm" required>
-                                <option value="">Selecione o produto...</option>
-                                <option value="item1">NPK 04-14-08</option>
-                                <option value="item2">Vacina Aftosa</option>
-                                <option value="item3">Vermífugo Injetável</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Quantidade Recebida
-                            <input type="text" placeholder="Ex.: 100 sacas / doses" required>
-                        </label>
-                        <label>Valor Total da Compra (R$)
-                            <input type="text" placeholder="Ex.: 12.500,00" required>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label style="flex: 1;">Observações sobre a Entrega / Lote do Fabricante
-                            <input type="text" placeholder="Informe condições da carga, conferência física ou número de lote do fabricante">
-                        </label>
-                    </div>
-
-                    <div class="botoesAcao">
-                        <button type="button" class="btnCancelar" onclick="window.location.href='estoqueCompras.html'">Cancelar</button>
-                        <button type="submit" class="botaoC" style="margin:0; width: auto; padding: 10px 24px;">Confirmar receção</button>
-                    </div>
-                </form>
-            </section>
+            <section class="cardSecao"><div class="cardSecaoHeader"><h3>Compra recebida</h3></div><form class="formCadastroPropriedade" data-operacao="/api/compras" data-method="POST" data-compra="true"><div class="linhaForm"><label>Fornecedor<select class="selectForm" name="codFornecedor" data-ref="/api/fornecedores" data-id="fornecedorId" data-label="identificacao" required><option value="">Selecione...</option></select></label><label>Referência única do documento/operação<input type="text" name="referencia" required></label></div><div class="linhaForm"><label>Data da operação<input type="date" name="dtaOperacao" data-past="true" required></label><label>Total (R$)<input type="number" name="total" step="any" min="0" required></label></div><fieldset data-itens><legend>Itens da compra</legend><div data-item><div class="linhaForm"><label>Item de estoque<select class="selectForm" name="codItem" data-ref="/api/estoque/itens" data-id="itemEstoqueId" data-label="nome" required><option value="">Selecione...</option></select></label><label>Quantidade<input type="number" name="quantidade" step="any" min="0" required></label></div><div class="linhaForm"><label>Unidade<input type="text" name="unidade" required></label><label>Valor unitário (R$)<input type="number" name="valorUnitario" step="any" min="0" required></label></div><div class="linhaForm"><label>Código da partida<input type="text" name="codigoLote"></label><label>Validade<input type="date" name="dtaValidade"></label></div><button type="button" class="btnSecundario" data-remover>Remover item</button></div></fieldset><button type="button" class="btnSecundario" data-adicionar>Adicionar item</button><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/compras" aria-live="polite"></div></div></section>
         </main>
     </div>
     <script>lucide.createIcons();</script>
+<script src="../js/agrociclo-api.js"></script>
+<script src="../js/fluxos-api.js"></script>
 </body>
 </html>

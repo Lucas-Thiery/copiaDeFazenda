@@ -958,3 +958,10 @@ html, body {
         box-shadow: none;
     }
 }
+
+/* Complementos dos fluxos conectados, mantendo as classes originais. */
+[data-historico], [data-resultado] { max-width:100%; overflow-x:auto; margin-top:12px; }
+[data-itens] { min-width:0; border:1px solid #dce5de; padding:12px; border-radius:8px; }
+[data-item] { border-bottom:1px solid #dce5de; padding:8px 0; }
+[hidden] { display:none !important; }
+@media (max-width:780px) { .formCadastroPropriedade .linhaForm { flex-wrap:wrap; } .formCadastroPropriedade .linhaForm > label { min-width:0; flex:1 1 100%; } .formCadastroPropriedade .linhaForm input, .formCadastroPropriedade .linhaForm select { max-width:100%; } }

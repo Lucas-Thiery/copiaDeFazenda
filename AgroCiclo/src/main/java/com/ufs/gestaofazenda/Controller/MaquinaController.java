@@ -25,6 +25,12 @@ public class MaquinaController {
         return ResponseEntity.ok(maquinaService.listar(pagina, tamanho));
     }
 
+    @GetMapping("/opcoes")
+    public ResponseEntity<List<java.util.Map<String,Object>>> opcoes(
+            @RequestParam(defaultValue="0") int pagina, @RequestParam(defaultValue="100") int tamanho) {
+        return ResponseEntity.ok(maquinaService.opcoes(pagina,tamanho));
+    }
+
     @GetMapping("/{id}")
     public ResponseEntity<MaquinaDTO.MaquinaResponse> buscarPorId(@PathVariable Long id) {
         return ResponseEntity.ok(maquinaService.buscarPorId(id));

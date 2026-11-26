@@ -26,6 +26,16 @@ public class CargoService {
     private final ContextoUsuario contexto;
 
     @Transactional(readOnly = true)
+    @PreAuthorize("hasAnyRole('PROPRIETARIO','GERENTE_CAMPO')")
+    public List<Map<String, Object>> opcoes(int pagina, int tamanho) {
+        if (pagina < 0 || tamanho < 1 || tamanho > 500) throw erro("Paginação inválida.");
+        return cargoRepository.findAllByFazendaFazendaId(contexto.codFazenda(),
+                PageRequest.of(pagina, tamanho, org.springframework.data.domain.Sort.by("cargoId")))
+                .stream().map(c -> Map.<String,Object>of("cargoId", c.getCargoId(),
+                        "nome", c.getNome(), "atribuicoes", c.getAtribuicoes())).toList();
+    }
+
+    @Transactional(readOnly = true)
     @PreAuthorize("hasRole('PROPRIETARIO')")
     public List<CargoDTO.CargoResponse> listar(int pagina, int tamanho) {
         if (pagina < 0 || tamanho < 1 || tamanho > 500)

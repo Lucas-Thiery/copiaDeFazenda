@@ -1,7 +1,7 @@
 (() => {
     'use strict';
 
-    const { api, feedback, fazendaSelecionada } = window.AgroCicloAPI;
+    const { api, feedback, fazendaSelecionada, listarTodas } = window.AgroCicloAPI;
     const find = selector => document.querySelector(selector);
     const profiles = {
         PROPRIETARIO: 'Proprietário',
@@ -99,7 +99,7 @@
         const headers = new Headers();
         const fazenda = fazendaSelecionada();
         if (fazenda) headers.set('X-Fazenda-Id', fazenda);
-        const response = await fetch(endpoint + '&formato=' + formato, { credentials: 'same-origin', headers });
+        const response = await fetch(endpoint + (endpoint.includes('?') ? '&' : '?') + 'formato=' + formato, { credentials: 'same-origin', headers });
         if (!response.ok) throw new Error('Não foi possível baixar o relatório (HTTP ' + response.status + ').');
         const type = formato === 'pdf' ? 'application/pdf' : 'text/csv';
         if (!response.headers.get('content-type')?.includes(type)) throw new Error('Formato de arquivo inesperado.');
@@ -113,10 +113,25 @@
         setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
     }
 
-    function reports(form) {
+    async function acompanhar(form, id) {
+        // O estado vem da fila no servidor; a espera do navegador não executa o trabalho.
+        for (let tentativa=0; tentativa<60; tentativa++) {
+            const job=await api('/api/trabalhos/'+id);
+            feedback(form, 'Pedido #'+id+' · '+job.estado+(job.mensagem?' — '+job.mensagem:''),job.estado==='FALHOU');
+            if (job.estado==='CONCLUIDO' || job.estado==='FALHOU') return job;
+            await new Promise(resolve=>setTimeout(resolve,1500));
+        }
+        throw new Error('Pedido #'+id+' ainda em processamento. Consulte-o em Pedidos da fazenda.');
+    }
+    async function reports(form) {
         const result = find('#resultado');
         let reportUrl;
         period(form);
+        const refs={codSafra:['safras','safraId','identificacao'],codLote:['lotes','loteId','identificacao'],codAnimal:['animais','animalId','identificacao'],codTalhao:['talhoes','talhaoId','identificacao']};
+        for(const [key,[path,id,label]] of Object.entries(refs)){
+            const select=form.elements[key]; if(!select)continue;
+            for(const row of await listarTodas('/api/'+path))select.add(new Option(row[label]+' (#'+row[id]+')',row[id]));
+        }
         if (form.elements.tipo) {
             const updateAnimalFilter = () => {
                 const animal = form.elements.codAnimal;
@@ -128,39 +143,29 @@
             form.elements.tipo.addEventListener('change', updateAnimalFilter);
             form.addEventListener('reset', () => setTimeout(updateAnimalFilter, 0));
         }
-        bind(form, async values => {
-            if (values.fim < values.inicio) throw new Error('A data final deve ser igual ou posterior à inicial.');
-            const params = new URLSearchParams({ dtaInicio: values.inicio, dtaFim: values.fim });
-            for (const key of ['codSafra', 'codLote', 'codAnimal']) {
-                if (values[key]) params.set(key, values[key]);
-            }
-            const endpoint = '/api/relatorios/' + (values.tipo || form.dataset.report) + '?' + params;
+        async function displayReport(id) {
+            const endpoint='/api/trabalhos/'+id+'/relatorio';
             const report = await api(endpoint);
-            find('#filtros').textContent = 'Período: ' + date(report.dtaInicio) + ' a ' + date(report.dtaFim);
-            find('#limitacoes').replaceChildren(...report.limitacoes.map(message => {
-                const item = document.createElement('li');
-                item.textContent = message;
-                return item;
-            }));
+            find('#filtros').textContent = 'Pedido #'+id+' · Período: ' + date(report.dtaInicio) + ' a ' + date(report.dtaFim)+' · Filtros: '+(Object.entries(report.filtros).map(([k,v])=>k+': '+v).join(', ')||'Todos');
+            find('#limitacoes').replaceChildren(...report.limitacoes.map(message => {const item=document.createElement('li');item.textContent=message;return item;}));
             table(find('#tabela'), report.colunas, report.linhas);
             result.hidden = false;
             reportUrl = endpoint;
-            feedback(form, 'Consulta concluída.');
+        }
+        const previous=new URLSearchParams(location.search).get('pedido');
+        if(previous){const job=await api('/api/trabalhos/'+previous);feedback(form,'Pedido #'+previous+' · '+job.estado+' '+(job.mensagem||''));if(job.estado==='CONCLUIDO')await displayReport(previous);}
+        bind(form, async values => {
+            if (values.fim < values.inicio) throw new Error('A data final deve ser igual ou posterior à inicial.');
+            const payload={tipo:values.tipo||form.dataset.report,dtaInicio:values.inicio,dtaFim:values.fim};
+            for(const key of Object.keys(refs))if(values[key])payload[key]=Number(values[key]);
+            const request=await write(form,'/api/trabalhos/relatorios','POST',payload);
+            const job=await acompanhar(form,request.trabalhoId);
+            if(job.estado==='CONCLUIDO')await displayReport(request.trabalhoId);
         });
-        form.addEventListener('reset', () => {
-            reportUrl = undefined;
-            result.hidden = true;
-            feedback(form, '');
-        });
-        for (const format of ['csv', 'pdf']) {
-            const button = find('#' + format);
-            button.addEventListener('click', async () => {
-                if (!reportUrl) return;
-                button.disabled = true;
-                try { await download(reportUrl, format); }
-                catch (error) { feedback(form, error.message, true); }
-                finally { button.disabled = false; }
-            });
+        form.addEventListener('reset',()=>{reportUrl=undefined;result.hidden=true;feedback(form,'');});
+        for(const format of ['csv','pdf']){
+            const button=find('#'+format);
+            button.addEventListener('click',async()=>{if(!reportUrl)return;button.disabled=true;try{await download(reportUrl,format);}catch(error){feedback(form,error.message,true);}finally{button.disabled=false;}});
         }
     }
 
@@ -171,20 +176,17 @@
     }
 
     function alertList(form) {
-        form.elements.referencia.defaultValue = today();
+        period(form);
         bind(form, async values => {
-            const params = new URLSearchParams({ dtaReferencia: values.referencia });
-            if (values.categoria) params.set('categoria', values.categoria);
-            const items = await api('/api/alertas?' + params);
-            renderAlerts(items);
-            find('#resumo').hidden = !items.length;
-            find('#resultadoAlertas').hidden = false;
-            feedback(form, 'Consulta concluída.');
+            const request=await write(form,'/api/trabalhos/resumos','POST',{dtaInicio:values.inicio,dtaFim:values.fim,categoria:values.categoria||null});
+            const snapshot=await api('/api/trabalhos/'+request.trabalhoId+'/resumo');
+            renderAlerts(snapshot.alertas);
+            find('#resumo').href='resumo.html?resumo='+request.trabalhoId;
+            find('#resumo').hidden=!snapshot.alertas.length;
+            find('#resultadoAlertas').hidden=false;
+            feedback(form,'Consulta concluída. Resumo #'+request.trabalhoId+'.');
         });
-        form.addEventListener('reset', () => {
-            find('#resultadoAlertas').hidden = true;
-            feedback(form, '');
-        });
+        form.addEventListener('reset',()=>{find('#resultadoAlertas').hidden=true;feedback(form,'');});
     }
 
     async function alertSettings(form) {
@@ -207,26 +209,34 @@
     }
 
     async function alertEmail(form) {
-        renderAlerts(await api('/api/alertas'));
-        bind(form, async () => {
-            const response = await write(form, '/api/alertas/enviar', 'POST');
-            feedback(form, response.mensagem, response.resultado !== 'ACEITO');
-            return response.resultado !== 'FALHA';
+        const id=new URLSearchParams(location.search).get('resumo');
+        if(!id)throw new Error('Consulte e filtre os alertas na central antes de solicitar o envio.');
+        const snapshot=await api('/api/trabalhos/'+id+'/resumo');
+        renderAlerts(snapshot.alertas);
+        find('#emailResumo').textContent=(snapshot.email||'E-mail não cadastrado')+' · '+date(snapshot.filtros.dtaInicio)+' a '+date(snapshot.filtros.dtaFim)+' · '+(snapshot.filtros.categoria||'Todas as categorias');
+        if(!snapshot.email || !snapshot.alertas.length)throw new Error('Resumo vazio ou endereço não cadastrado.');
+        bind(form, async()=>{
+            const request=await write(form,'/api/trabalhos/emails','POST',{codResumo:Number(id)});
+            await acompanhar(form,request.trabalhoId);
+            return true;
         });
     }
 
     async function registerAccount(form, session) {
-        const employees = await api('/api/funcionarios?tamanho=500');
+        const employees = await listarTodas('/api/funcionarios');
         for (const employee of employees.filter(row => row.ativo)) {
             form.elements.funcionario.add(new Option(employee.nome, employee.funcionarioId));
         }
+        const farms = (await listarTodas('/api/fazendas')).filter(f=>f.ativa);
+        const fieldset=find('#fazendasConta');
+        for(const farm of farms){const label=document.createElement('label');const check=document.createElement('input');check.type='checkbox';check.name='fazendaConta';check.value=farm.fazendaId;check.checked=farm.fazendaId===session.codFazenda;if(check.checked)check.required=true;label.append(check,document.createTextNode(' '+farm.nome));fieldset.append(label);}
         bind(form, async values => {
-            await write(form, '/api/usuarios', 'POST', {
+            await write(form, '/api/usuarios' , 'POST', {
                 codFuncionario: Number(values.funcionario),
                 login: values.login.trim(),
                 senha: values.senha,
                 perfil: values.perfil,
-                codFazendas: [session.codFazenda],
+                codFazendas: [...form.querySelectorAll('input[name="fazendaConta"]:checked')].map(el=>Number(el.value)),
                 email: values.email.trim() || null,
             });
             form.reset();
@@ -235,7 +245,7 @@
     }
 
     async function deactivateAccount(form, session) {
-        const accounts = await api('/api/usuarios?tamanho=500');
+        const accounts = await listarTodas('/api/usuarios');
         const select = form.elements.conta;
         for (const account of accounts) select.add(new Option(account.login, account.usuarioId));
         const account = () => accounts.find(row => String(row.usuarioId) === select.value);

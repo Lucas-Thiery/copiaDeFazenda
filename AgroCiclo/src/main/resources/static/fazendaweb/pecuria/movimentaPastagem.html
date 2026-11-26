@@ -20,7 +20,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -54,7 +54,7 @@
             <div class="userAvatar">L</div>
             <div class="userInfo">
                 <strong>Proprietário</strong>
-                <span>Fazenda Talismã</span>
+                <span>Carregando propriedade…</span>
             </div>
         </div>
     </aside>
@@ -66,7 +66,7 @@
                 AgroCiclo / Pecuária / <strong>Registrar movimentação de pasto</strong>
             </div>
             <div class="topActions">
-                <select class="selectFazenda"><option>Fazenda Talismã</option></select>
+                <select class="selectFazenda"><option>Carregando propriedade…</option></select>
                 <button class="btnIcon"><i data-lucide="bell"></i></button>
                 <button class="btnIcon"><i data-lucide="user"></i></button>
             </div>
@@ -82,57 +82,12 @@
                 <button class="btnSecundario" onclick="window.location.href='pecuaria.html'">Voltar ao painel</button>
             </div>
 
-            <section class="cardSecao">
-                <div class="cardSecaoHeader">
-                    <h3>Detalhes da transferência</h3>
-                </div>
-
-                <form class="formCadastroPropriedade" onsubmit="event.preventDefault(); alert('Esta tela ainda não está conectada à API. Nenhum dado foi salvo.');">
-                    <div class="linhaForm">
-                        <label>Lote de Animais
-                            <select class="selectForm" required>
-                                <option value="">Selecione o lote...</option>
-                                <option value="lote1">LOTE-BOV-01 (Bovinos de Corte - 45 animais)</option>
-                                <option value="lote2">LOTE-BOV-02 (Bovinos de Leite - 20 animais)</option>
-                            </select>
-                        </label>
-                        <label>Data da Movimentação
-                            <input type="date" class="selectForm" required>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Pasto de Origem (Atual)
-                            <select class="selectForm" required>
-                                <option value="">Selecione a origem...</option>
-                                <option value="pasto1">Pasto Sede (Piquete A)</option>
-                                <option value="pasto2">Pasto do Rio (Piquete B)</option>
-                            </select>
-                        </label>
-                        <label>Pasto de Destino
-                            <select class="selectForm" required>
-                                <option value="">Selecione o destino...</option>
-                                <option value="pasto3">Pasto Alto (Piquete C)</option>
-                                <option value="pasto4">Pasto da Mata (Piquete D)</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label style="flex: 1;">Motivo / Observações da transferência
-                            <option value="">Selecione o destino...</option>
-                            <input type="text" placeholder="Ex.: Descanso do piquete anterior, rotação de forragem, etc.">
-                        </label>
-                    </div>
-
-                    <div class="botoesAcao">
-                        <button type="button" class="btnCancelar" onclick="window.location.href='pecuaria.html'">Cancelar</button>
-                        <button type="submit" class="botaoC" style="margin:0; width: auto; padding: 10px 24px;">Registar movimentação</button>
-                    </div>
-                </form>
-            </section>
+            <section class="cardSecao"><div class="cardSecaoHeader"><h3>Movimentação de pastagem</h3></div><form class="formCadastroPropriedade" data-operacao="/api/movimentacoes-pastagem" data-method="POST" ><div class="linhaForm"><label>Lote de animais<select class="selectForm" name="codLote" data-ref="/api/lotes" data-id="loteId" data-label="identificacao" required><option value="">Selecione...</option></select></label><label>Pastagem de origem<select class="selectForm" name="codOrigem" data-ref="/api/pastagens" data-id="pastagemId" data-label="identificacao"><option value="">Selecione...</option></select></label></div><div class="linhaForm"><label>Pastagem de destino<select class="selectForm" name="codDestino" data-ref="/api/pastagens" data-id="pastagemId" data-label="identificacao" required><option value="">Selecione...</option></select></label><label>Data da operação<input type="date" name="dtaOperacao" data-past="true" required></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/movimentacoes-pastagem" aria-live="polite"></div></div></section>
         </main>
     </div>
     <script>lucide.createIcons();</script>
+<script src="../js/agrociclo-api.js"></script>
+
+<script src="../js/fluxos-api.js"></script>
 </body>
 </html>

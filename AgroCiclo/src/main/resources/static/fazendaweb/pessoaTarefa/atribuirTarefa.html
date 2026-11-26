@@ -20,7 +20,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -54,7 +54,7 @@
             <div class="userAvatar">L</div>
             <div class="userInfo">
                 <strong>Proprietário</strong>
-                <span>Fazenda Talismã</span>
+                <span>Carregando propriedade…</span>
             </div>
         </div>
     </aside>
@@ -66,7 +66,7 @@
                 AgroCiclo / Pessoas e tarefas / <strong>Atribuir tarefa</strong>
             </div>
             <div class="topActions">
-                <select class="selectFazenda"><option>Fazenda Talismã</option></select>
+                <select class="selectFazenda"><option>Carregando propriedade…</option></select>
                 <button class="btnIcon"><i data-lucide="bell"></i></button>
                 <button class="btnIcon"><i data-lucide="user"></i></button>
             </div>
@@ -82,68 +82,12 @@
                 <button class="btnSecundario" onclick="window.location.href='pessoaTarefa.html'">Voltar ao painel</button>
             </div>
 
-            <section class="cardSecao">
-                <div class="cardSecaoHeader">
-                    <h3>Detalhes da atividade</h3>
-                </div>
-
-                <form class="formCadastroPropriedade" onsubmit="event.preventDefault(); alert('Esta tela ainda não está conectada à API. Nenhum dado foi salvo.');">
-                    <div class="linhaForm">
-                        <label>Título da Tarefa
-                            <input type="text" placeholder="Ex.: Manutenção de cercas do Pasto Sede" required>
-                        </label>
-                        <label>Funcionário Responsável
-                            <select class="selectForm" required>
-                                <option value="">Selecione o colaborador...</option>
-                                <option value="func1">João da Silva (Tratorista)</option>
-                                <option value="func2">António Santos (Capataz)</option>
-                                <option value="func3">Marcos Oliveira (Auxiliar Geral)</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Módulo / Setor Relacionado
-                            <select class="selectForm" required>
-                                <option value="">Selecione o setor...</option>
-                                <option value="pecuaria">Pecuária / Infraestrutura</option>
-                                <option value="agricultura">Agricultura / Lavoura</option>
-                                <option value="maquinario">Maquinário e Frota</option>
-                                <option value="geral">Manutenção Geral da Fazenda</option>
-                            </select>
-                        </label>
-                        <label>Prioridade
-                            <select class="selectForm" required>
-                                <option value="normal">Normal</option>
-                                <option value="alta">Alta</option>
-                                <option value="urgente">Urgente</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Data Limite / Prazo
-                            <input type="date" class="selectForm" required>
-                        </label>
-                        <label>Localização Específica (Opcional)
-                            <input type="text" placeholder="Ex.: Piquete A ou Talhão 02">
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label style="flex: 1;">Instruções Detalhadas / Observações
-                            <input type="text" placeholder="Descreva os passos necessários ou ferramentas que devem ser utilizadas">
-                        </label>
-                    </div>
-
-                    <div class="botoesAcao">
-                        <button type="button" class="btnCancelar" onclick="window.location.href='pessoas-tarefas.html'">Cancelar</button>
-                        <button type="submit" class="botaoC" style="margin:0; width: auto; padding: 10px 24px;">Atribuir tarefa</button>
-                    </div>
-                </form>
-            </section>
+            <section class="cardSecao"><div class="cardSecaoHeader"><h3>Atribuição de tarefa</h3></div><form class="formCadastroPropriedade" data-operacao="/api/tarefas" data-method="POST" ><div class="linhaForm"><label>Executante<select class="selectForm" name="codExecutante" data-ref="/api/funcionarios/opcoes" data-id="funcionarioId" data-label="nome" required><option value="">Selecione...</option></select></label><label>Safra<select class="selectForm" name="codSafra" data-ref="/api/safras/opcoes" data-id="safraId" data-label="identificacao"><option value="">Selecione...</option></select></label></div><div class="linhaForm"><label>Lote de animais<select class="selectForm" name="codLote" data-ref="/api/lotes" data-id="loteId" data-label="identificacao"><option value="">Selecione...</option></select></label><label>Atividade<input type="text" name="atividade" required></label></div><div class="linhaForm"><label>Local<input type="text" name="local" required></label><label>Início previsto<input type="datetime-local" name="dtaInicioPrevisto" required></label></div><div class="linhaForm"><label>Fim previsto<input type="datetime-local" name="dtaFimPrevisto" required></label><label>Observações<input type="text" name="observacoes"></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/tarefas" aria-live="polite"></div></div></section>
         </main>
     </div>
     <script>lucide.createIcons();</script>
+<script src="../js/agrociclo-api.js"></script>
+
+<script src="../js/fluxos-api.js"></script>
 </body>
 </html>

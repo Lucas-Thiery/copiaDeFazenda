@@ -20,7 +20,7 @@
             <a href="../principal.html" class="menuItem"><i data-lucide="layout-dashboard"></i> Visão geral</a>
 
             <span class="menuCategoria">CADASTROS GERAIS</span>
-            <a href="../cadastroGerais/cadastrarCargo.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
+            <a href="../cadastroGerais/cadastroGerais.html" class="menuItem active"><i data-lucide="folder"></i> Cadastros gerais</a>
 
             <span class="menuCategoria">AGRICULTURA</span>
             <a href="../agricultura/agricultura.html" class="menuItem"><i data-lucide="sprout"></i> Agricultura</a>
@@ -54,7 +54,7 @@
             <div class="userAvatar">L</div>
             <div class="userInfo">
                 <strong>Proprietário</strong>
-                <span>Fazenda Talismã</span>
+                <span>Carregando propriedade…</span>
             </div>
         </div>
     </aside>
@@ -66,7 +66,7 @@
                 AgroCiclo / Sanidade animal / <strong>Agendar ação</strong>
             </div>
             <div class="topActions">
-                <select class="selectFazenda"><option>Fazenda Talismã</option></select>
+                <select class="selectFazenda"><option>Carregando propriedade…</option></select>
                 <button class="btnIcon"><i data-lucide="bell"></i></button>
                 <button class="btnIcon"><i data-lucide="user"></i></button>
             </div>
@@ -82,58 +82,12 @@
                 <button class="btnSecundario" onclick="window.location.href='calendarioSanitario.html'">Voltar ao calendário</button>
             </div>
 
-            <section class="cardSecao">
-                <div class="cardSecaoHeader">
-                    <h3>Detalhes do agendamento</h3>
-                </div>
-
-                <form class="formCadastroPropriedade" onsubmit="event.preventDefault(); alert('Esta tela ainda não está conectada à API. Nenhum dado foi salvo.');">
-                    <div class="linhaForm">
-                        <label>Tipo de Ação
-                            <select class="selectForm" required>
-                                <option value="">Selecione o tipo...</option>
-                                <option value="vacinacao">Vacinação Obrigatória</option>
-                                <option value="vermifugacao">Vermifugação</option>
-                                <option value="exame">Exames de Rotina</option>
-                                <option value="outro">Outro Manejo Sanitário</option>
-                            </select>
-                        </label>
-                        <label>Público-Alvo (Lote)
-                            <select class="selectForm" required>
-                                <option value="">Selecione o lote...</option>
-                                <option value="lote1">LOTE-BOV-01 (Bovinos de Corte - 45 animais)</option>
-                                <option value="lote2">LOTE-BOV-02 (Bovinos de Leite - 20 animais)</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label>Data Prevista
-                            <input type="date" class="selectForm" required>
-                        </label>
-                        <label>Produto / Insumo Previsto (Opcional)
-                            <select class="selectForm">
-                                <option value="">Selecione do estoque...</option>
-                                <option value="prod1">Vacina Aftosa</option>
-                                <option value="prod2">Vermífugo Injetável</option>
-                            </select>
-                        </label>
-                    </div>
-
-                    <div class="linhaForm">
-                        <label style="flex: 1;">Instruções ou Observações
-                            <input type="text" placeholder="Informe instruções para a equipa ou recomendações veterinárias">
-                        </label>
-                    </div>
-
-                    <div class="botoesAcao">
-                        <button type="button" class="btnCancelar" onclick="window.location.href='calendarioSanitario.html'">Cancelar</button>
-                        <button type="submit" class="botaoC" style="margin:0; width: auto; padding: 10px 24px;">Salvar agendamento</button>
-                    </div>
-                </form>
-            </section>
+            <section class="cardSecao"><div class="cardSecaoHeader"><h3>Agendamento sanitário</h3></div><form class="formCadastroPropriedade" data-operacao="/api/agendamentos-sanitarios" data-method="POST" ><div class="linhaForm"><label>Calendário sanitário<select class="selectForm" name="codCalendario" data-ref="/api/calendarios-sanitarios" data-id="calendarioSanitarioId" data-label="acao" required><option value="">Selecione...</option></select></label><label>Animal<select class="selectForm" name="codAnimal" data-ref="/api/animais" data-id="animalId" data-label="identificacao"><option value="">Selecione...</option></select></label></div><div class="linhaForm"><label>Lote de animais<select class="selectForm" name="codLote" data-ref="/api/lotes" data-id="loteId" data-label="identificacao"><option value="">Selecione...</option></select></label><label>Responsável<select class="selectForm" name="codResponsavel" data-ref="/api/funcionarios/opcoes" data-id="funcionarioId" data-label="nome" required><option value="">Selecione...</option></select></label></div><div class="linhaForm"><label>Data prevista<input type="date" name="dtaPrevista" data-future="true" required></label></div><div class="botoesAcao"><button type="submit" class="botaoC" style="margin:0;width:auto;padding:10px 24px">Confirmar</button></div><div data-resultado aria-live="polite"></div></form><div class="formCadastroPropriedade"><h3>Registros da fazenda</h3><div data-historico="/api/agendamentos-sanitarios" aria-live="polite"></div></div></section>
         </main>
     </div>
     <script>lucide.createIcons();</script>
+<script src="../js/agrociclo-api.js"></script>
+
+<script src="../js/fluxos-api.js"></script>
 </body>
 </html>

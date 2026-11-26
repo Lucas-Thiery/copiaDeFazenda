@@ -50,6 +50,11 @@ public class ContaAtivaFilter extends OncePerRequestFilter {
                 response.sendError(401, "Conta inativa ou perfil alterado. Faça login novamente.");
                 return;
             }
+            String pagina = request.getServletPath();
+            if(pagina.isEmpty()) pagina=request.getRequestURI();
+            if(pagina.endsWith(".html") && !PermissoesPaginas.permitida(pagina,usuario.orElseThrow().getPerfil())) {
+                response.sendError(403,"Página não autorizada para este perfil.");return;
+            }
             if (usuario.orElseThrow().primeiraFazendaPendente()) {
                 String path = request.getServletPath();
                 if (path.isEmpty()) path = request.getRequestURI();

@@ -19,6 +19,14 @@ public class ContextoUsuario {
     private final FazendaRepository fazendaRepository;
     private final HttpServletRequest request;
 
+    // Contexto explícito e limitado à thread do trabalhador; nunca vem de parâmetro HTTP.
+    private final ThreadLocal<Long> fazendaTrabalho = new ThreadLocal<>();
+
+    public <T> T executarTrabalho(Long codFazenda, java.util.function.Supplier<T> operacao) {
+        try { fazendaTrabalho.set(codFazenda); return operacao.get(); }
+        finally { fazendaTrabalho.remove(); }
+    }
+
     public Usuario usuario() {
         var auth = SecurityContextHolder.getContext().getAuthentication();
         if (auth == null)
@@ -35,7 +43,7 @@ public class ContextoUsuario {
 
     public Fazenda fazenda() {
         Usuario usuario = usuario();
-        String valor = request.getHeader("X-Fazenda-Id");
+        String valor = fazendaTrabalho.get() == null ? request.getHeader("X-Fazenda-Id") : fazendaTrabalho.get().toString();
         if (usuario.primeiraFazendaPendente())
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Cadastre sua primeira fazenda.");
         Long codFazenda = usuario.getFuncionario().getFazenda().getFazendaId();

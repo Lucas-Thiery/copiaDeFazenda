@@ -1,11 +1,13 @@
 document.addEventListener('DOMContentLoaded', async () => {
-  const { api, feedback } = window.AgroCicloAPI;
+  const { api, feedback, listarTodas } = window.AgroCicloAPI;
   try { await api('/api/csrf'); } catch (error) { /* A página de login tratará sessões ausentes. */ }
+  const custo=document.querySelector('[name="custoHoraIndividual"]');
+  if(custo){try{const sessao=await api('/api/sessao');if(sessao.perfil!=='PROPRIETARIO'){custo.disabled=true;custo.closest('label').hidden=true;}}catch{custo.disabled=true;}}
   for (const select of document.querySelectorAll('select[data-options-from]')) {
     try {
-      const rows = await api(select.dataset.optionsFrom);
+      const rows = await listarTodas(select.dataset.optionsFrom);
       select.replaceChildren(new Option('Selecione...', ''));
-      for (const row of rows) select.add(new Option(row[select.dataset.optionLabel] + (row.atribuicoes ? ' — ' + row.atribuicoes : ''), Object.entries(row).find(([key]) => key.endsWith("Id"))?.[1]));
+      for (const row of rows) select.add(new Option(row[select.dataset.optionLabel] + (row.atribuicoes ? ' — ' + row.atribuicoes : ''), row[select.dataset.optionId]));
     } catch (error) { select.replaceChildren(new Option('Não foi possível carregar opções', '')); }
   }
   for (const form of document.querySelectorAll('form[data-agrociclo-form]')) {

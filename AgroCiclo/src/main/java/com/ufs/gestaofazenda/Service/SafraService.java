@@ -27,6 +27,16 @@ public class SafraService {
     private final TalhaoRepository talhaoRepository;
 
     @Transactional(readOnly = true)
+    @PreAuthorize("hasAnyRole('PROPRIETARIO','GERENTE_CAMPO','OPERADOR')")
+    public List<Map<String, Object>> opcoes(int pagina, int tamanho) {
+        if (pagina < 0 || tamanho < 1 || tamanho > 500) throw erro("Paginação inválida.");
+        return safraRepository.findAllByFazendaFazendaId(contexto.codFazenda(),
+                PageRequest.of(pagina, tamanho, org.springframework.data.domain.Sort.by("safraId")))
+                .stream().map(e -> Map.<String,Object>of("safraId", e.getSafraId(),
+                        "identificacao", e.getIdentificacao())).toList();
+    }
+
+    @Transactional(readOnly = true)
     @PreAuthorize("hasAnyRole('PROPRIETARIO','GERENTE_CAMPO')")
     public List<SafraDTO.SafraResponse> listar(int pagina, int tamanho) {
         if (pagina < 0 || tamanho < 1 || tamanho > 500)
